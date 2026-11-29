@@ -22,14 +22,16 @@
     "custom": {
       "title": "QQ 机器人工具",
       "description": "配置 QQ 官方机器人的指令面板与私聊自定义菜单。",
-
       "nav.status": "状态概览",
       "nav.robots": "机器人",
       "nav.panel": "指令面板",
       "nav.menu": "自定义菜单",
       "nav.logs": "日志",
       "nav.settings": "设置",
-
+      "nav.openDrawer": "打开侧边栏",
+      "nav.closeDrawer": "关闭侧边栏",
+      "nav.expand": "展开侧边栏",
+      "nav.collapse": "收起侧边栏",
       "common.loading": "加载中…",
       "common.refresh": "刷新",
       "common.save": "保存",
@@ -48,7 +50,6 @@
       "common.conflict": "配置已被其他页面更新，请刷新后重试。",
       "common.enabled": "已启用",
       "common.disabled": "已停用",
-
       "status.title": "状态概览",
       "status.subtitle": "查看机器人配置与同步状态，并手动触发同步。",
       "status.cards.robots": "机器人",
@@ -78,7 +79,6 @@
       "status.robot.menuSynced": "已与线上内容一致",
       "status.robot.menuPending": "待同步",
       "status.robot.menuDisabled": "未启用",
-
       "robots.title": "机器人",
       "robots.subtitle": "维护 QQ 官方机器人凭证（AppID + ClientSecret），指令面板与自定义菜单共用这里的机器人。",
       "robots.add": "添加机器人",
@@ -94,7 +94,6 @@
       "robots.field.platform": "平台类型",
       "robots.deleteConfirm.title": "删除机器人",
       "robots.deleteConfirm.text": "确定删除机器人「{name}」吗？其指令面板与自定义菜单配置会一并删除，线上已写入的内容不会被清理。",
-
       "panel.title": "指令面板",
       "panel.subtitle": "按机器人、按场景配置要展示在 QQ 指令面板的指令条目。",
       "panel.selectRobot": "选择机器人",
@@ -110,7 +109,6 @@
       "panel.item.desc": "指令描述",
       "panel.item.add": "添加指令",
       "panel.emptyItems": "该场景还没有指令条目。",
-
       "menu.title": "自定义菜单",
       "menu.subtitle": "按机器人配置 QQ 私聊自定义菜单，支持发送消息、链接、开关与子菜单。",
       "menu.selectRobot": "选择机器人",
@@ -132,7 +130,6 @@
       "menu.item.switchId": "开关标识 (switch_id)",
       "menu.item.switchDefault": "默认打开",
       "menu.item.parent": "所属子菜单",
-
       "logs.title": "日志",
       "logs.subtitle": "插件运行日志，实时刷新。",
       "logs.clear": "清空显示",
@@ -140,7 +137,6 @@
       "logs.empty": "暂无日志。",
       "logs.gap": "有 {count} 条日志因缓冲淘汰而缺失。",
       "logs.disconnected": "日志流已断开。",
-
       "settings.title": "设置",
       "settings.subtitle": "插件日志语言与视图外观。",
       "settings.language": "日志语言",

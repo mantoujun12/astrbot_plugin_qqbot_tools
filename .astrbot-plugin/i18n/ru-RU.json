@@ -22,14 +22,16 @@
     "custom": {
       "title": "Инструменты QQ-бота",
       "description": "Настройка командной панели и пользовательского C2C-меню официальных QQ-ботов.",
-
       "nav.status": "Обзор",
       "nav.robots": "Роботы",
       "nav.panel": "Командная панель",
       "nav.menu": "Пользовательское меню",
       "nav.logs": "Логи",
       "nav.settings": "Настройки",
-
+      "nav.openDrawer": "Открыть боковую панель",
+      "nav.closeDrawer": "Закрыть боковую панель",
+      "nav.expand": "Развернуть боковую панель",
+      "nav.collapse": "Свернуть боковую панель",
       "common.loading": "Загрузка…",
       "common.refresh": "Обновить",
       "common.save": "Сохранить",
@@ -48,7 +50,6 @@
       "common.conflict": "Конфигурация была обновлена на другой странице; обновите и повторите попытку.",
       "common.enabled": "Включено",
       "common.disabled": "Отключено",
-
       "status.title": "Обзор",
       "status.subtitle": "Состояние конфигурации роботов и синхронизации, ручной запуск синхронизации.",
       "status.cards.robots": "Роботы",
@@ -78,7 +79,6 @@
       "status.robot.menuSynced": "Совпадает с сервером",
       "status.robot.menuPending": "Ожидает",
       "status.robot.menuDisabled": "Отключено",
-
       "robots.title": "Роботы",
       "robots.subtitle": "Управление учётными данными QQ-ботов (AppID + ClientSecret); командная панель и меню используют роботов, определённых здесь.",
       "robots.add": "Добавить робота",
@@ -94,7 +94,6 @@
       "robots.field.platform": "Платформа",
       "robots.deleteConfirm.title": "Удалить робота",
       "robots.deleteConfirm.text": "Удалить робота «{name}»? Конфигурация его командной панели и меню будет удалена; уже записанное на сервере содержимое не очищается.",
-
       "panel.title": "Командная панель",
       "panel.subtitle": "Настройка команд, отображаемых в командной панели QQ, по роботам и сценам.",
       "panel.selectRobot": "Выберите робота",
@@ -110,7 +109,6 @@
       "panel.item.desc": "Описание",
       "panel.item.add": "Добавить команду",
       "panel.emptyItems": "В этой сцене пока нет команд.",
-
       "menu.title": "Пользовательское меню",
       "menu.subtitle": "Настройка C2C-меню QQ по роботам: отправка сообщения, ссылка, переключатель и подменю.",
       "menu.selectRobot": "Выберите робота",
@@ -132,7 +130,6 @@
       "menu.item.switchId": "ID переключателя (switch_id)",
       "menu.item.switchDefault": "Включён по умолчанию",
       "menu.item.parent": "Родительское подменю",
-
       "logs.title": "Логи",
       "logs.subtitle": "Журнал работы плагина в реальном времени.",
       "logs.clear": "Очистить",
@@ -140,7 +137,6 @@
       "logs.empty": "Логов пока нет.",
       "logs.gap": "{count} записей лога были вытеснены из буфера.",
       "logs.disconnected": "Поток логов отключён.",
-
       "settings.title": "Настройки",
       "settings.subtitle": "Язык логов плагина и внешний вид представления.",
       "settings.language": "Язык логов",

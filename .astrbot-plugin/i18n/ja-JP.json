@@ -22,14 +22,16 @@
     "custom": {
       "title": "QQ ロボットツール",
       "description": "QQ 公式ロボットのコマンドパネルと C2C カスタムメニューを設定します。",
-
       "nav.status": "状態概要",
       "nav.robots": "ロボット",
       "nav.panel": "コマンドパネル",
       "nav.menu": "カスタムメニュー",
       "nav.logs": "ログ",
       "nav.settings": "設定",
-
+      "nav.openDrawer": "サイドバーを開く",
+      "nav.closeDrawer": "サイドバーを閉じる",
+      "nav.expand": "サイドバーを展開",
+      "nav.collapse": "サイドバーを折りたたむ",
       "common.loading": "読み込み中…",
       "common.refresh": "更新",
       "common.save": "保存",
@@ -48,7 +50,6 @@
       "common.conflict": "設定は別のページで更新されています。再読み込みしてから保存してください。",
       "common.enabled": "有効",
       "common.disabled": "無効",
-
       "status.title": "状態概要",
       "status.subtitle": "ロボット設定と同期状態を確認し、手動で同期を実行します。",
       "status.cards.robots": "ロボット",
@@ -78,7 +79,6 @@
       "status.robot.menuSynced": "オンラインと一致",
       "status.robot.menuPending": "未同期",
       "status.robot.menuDisabled": "無効",
-
       "robots.title": "ロボット",
       "robots.subtitle": "QQ 公式ロボットの認証情報（AppID + ClientSecret）を管理します。コマンドパネルとカスタムメニューはここで定義したロボットを共有します。",
       "robots.add": "ロボットを追加",
@@ -94,7 +94,6 @@
       "robots.field.platform": "プラットフォーム",
       "robots.deleteConfirm.title": "ロボットを削除",
       "robots.deleteConfirm.text": "ロボット「{name}」を削除しますか？コマンドパネルとカスタムメニューの設定も削除されます。オンラインに書き込み済みの内容は削除されません。",
-
       "panel.title": "コマンドパネル",
       "panel.subtitle": "QQ コマンドパネルに表示するコマンド項目をロボット・シーンごとに設定します。",
       "panel.selectRobot": "ロボットを選択",
@@ -110,7 +109,6 @@
       "panel.item.desc": "説明",
       "panel.item.add": "コマンドを追加",
       "panel.emptyItems": "このシーンにはまだコマンド項目がありません。",
-
       "menu.title": "カスタムメニュー",
       "menu.subtitle": "QQ C2C カスタムメニューをロボットごとに設定します。メッセージ送信、リンク、スイッチ、サブメニューに対応しています。",
       "menu.selectRobot": "ロボットを選択",
@@ -132,7 +130,6 @@
       "menu.item.switchId": "スイッチ ID (switch_id)",
       "menu.item.switchDefault": "デフォルトでオン",
       "menu.item.parent": "所属サブメニュー",
-
       "logs.title": "ログ",
       "logs.subtitle": "プラグインの実行ログをリアルタイム表示します。",
       "logs.clear": "表示をクリア",
@@ -140,7 +137,6 @@
       "logs.empty": "ログはまだありません。",
       "logs.gap": "バッファから {count} 件のログが欠落しました。",
       "logs.disconnected": "ログストリームが切断されました。",
-
       "settings.title": "設定",
       "settings.subtitle": "プラグインログの言語とビューの外観。",
       "settings.language": "ログ言語",

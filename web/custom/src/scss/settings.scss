@@ -1,0 +1,19 @@
+// Vuetify settings configuration for the plugin view.
+//
+// vite-plugin-vuetify is not used for style injection here; style.scss loads
+// Vuetify's sass build directly, so variable customization goes through the
+// module system: configure `vuetify/lib/styles/settings` once, before any
+// other Vuetify sass module is loaded. Values come from _variables.scss,
+// which ports the AstrBot Dashboard style set.
+
+@use './variables' as v;
+
+@use 'vuetify/lib/styles/settings' with (
+  $color-pack: false,
+  $font-size-root: v.$font-size-root,
+  $border-radius-root: v.$border-radius-root,
+  $body-font-family: v.$body-font-family,
+  $heading-font-family: v.$heading-font-family,
+  $rounded: v.$rounded,
+  $typography: v.$typography
+);

@@ -1,0 +1,38 @@
+// Global style entry for the plugin view.
+//
+// The style set under this directory is ported from the AstrBot Dashboard
+// (dashboard/src/scss/). Keep it in sync with the host instead of adding
+// local overrides that fight it (e.g. focus font-size jumps on form
+// controls, or v-select/v-textarea text rendering larger than neighboring
+// text fields — the host set already handles these).
+//
+// Order mirrors the host entry: settings configuration first, then Vuetify's
+// sass build, then overrides / layout / components / pages / app scaffolding.
+
+@use './settings';
+@use 'vuetify/lib/styles/main.sass';
+
+@use './override';
+@use './layout/container';
+@use './layout/sidebar';
+
+@use './components/VButtons';
+@use './components/VCard';
+@use './components/VField';
+@use './components/VInput';
+@use './components/VNavigationDrawer';
+@use './components/VRipple';
+@use './components/VShadow';
+@use './components/VTextField';
+@use './components/VTabs';
+@use './components/VScrollbar';
+@use './components/CodeBlockDark';
+
+@use './pages/dashboards';
+
+@use './app';
+
+html,
+body {
+  overscroll-behavior-y: none;
+}

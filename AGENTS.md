@@ -227,5 +227,5 @@ Conventional Commits, English messages, one concern per commit:
   (marketplace spec section 7.3); bump it together with `version`.
 - `scripts/package_plugin.py` builds the release zip with only the files
   AstrBot reads (`metadata.yaml`, `main.py`, `_conf_schema.json`,
-  `requirements.txt`, `README.md`, `CHANGELOG.md`, `LICENSE`, `core/`,
-  `.astrbot-plugin/`, `views/`); `tests`, `web`, `.github` never ship.
+  `requirements.txt`, `README.md`, `LICENSE`, `core/`, `.astrbot-plugin/`,
+  `views/`); `web`, `.github`, `CHANGELOG.md` never ship.

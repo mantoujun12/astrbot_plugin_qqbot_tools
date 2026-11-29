@@ -1,0 +1,30 @@
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite'
+import vuetify from 'vite-plugin-vuetify'
+
+// https://vite.dev/config/
+export default defineConfig({
+  // vuetify() must come after vue(), otherwise on-demand auto-import of
+  // Vuetify components/directives stops working.
+  plugins: [vue(), vuetify({ autoImport: true })],
+  // AstrBot loads plugin views in a sandboxed iframe and serves static assets
+  // under /api/v1/plugins/<plugin>/views/<view>/_t/<token>/; only relative
+  // paths resolve along that prefix, absolute /assets/... paths would 404.
+  base: './',
+  build: {
+    // The bundle lands directly in the plugin view directory; AstrBot only
+    // scans <view>/index.html, so outDir must point at the view itself.
+    outDir: '../../views/custom',
+    emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // No content hashes in filenames: the host serves view assets with
+        // Cache-Control: no-store, so hashes buy nothing, and stable names
+        // keep rebuilt artifacts from being renamed wholesale in git.
+        entryFileNames: 'assets/[name].js',
+        chunkFileNames: 'assets/[name].js',
+        assetFileNames: 'assets/[name][extname]',
+      },
+    },
+  },
+})
