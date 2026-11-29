@@ -300,7 +300,10 @@
     width: 36px !important;
     min-width: 36px !important;
     max-width: 36px !important;
-    height: 36px;
+    // The ported host rail block pins height:52px !important, which would
+    // stretch the button into an ellipse.
+    height: 36px !important;
+    min-height: 36px !important;
     margin-inline: auto;
     padding: 0 !important;
     justify-content: center !important;
