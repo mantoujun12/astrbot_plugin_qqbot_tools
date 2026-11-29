@@ -6,7 +6,6 @@
  */
 
 import { computed, ref, watch } from 'vue'
-import { mdiClose, mdiMenuClose, mdiMenuOpen } from '@mdi/js'
 import { useDisplay } from 'vuetify'
 import { useBridge } from '../composables/useBridge'
 
@@ -40,11 +39,6 @@ export function useAppShell() {
     }
   }
 
-  const toggleIcon = computed(() => {
-    if (mobile.value) return mdiClose
-    return railActive.value ? mdiMenuOpen : mdiMenuClose
-  })
-
   const toggleLabel = computed(() => {
     if (mobile.value) {
       return t('views.custom.nav.closeDrawer', '关闭侧边栏')
@@ -71,7 +65,6 @@ export function useAppShell() {
     railActive,
     toggleSidebar,
     onDrawerUpdate,
-    toggleIcon,
     toggleLabel,
     title,
   }

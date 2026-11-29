@@ -21,7 +21,6 @@ const {
   railActive,
   toggleSidebar,
   onDrawerUpdate,
-  toggleIcon,
   toggleLabel,
   title,
 } = useAppShell()
@@ -65,8 +64,8 @@ watch(
       <AppSidebar
         :rail="railActive"
         :title="title"
-        :toggle-icon="toggleIcon"
         :toggle-label="toggleLabel"
+        :mobile="mobile"
         @toggle="toggleSidebar"
       />
     </v-navigation-drawer>

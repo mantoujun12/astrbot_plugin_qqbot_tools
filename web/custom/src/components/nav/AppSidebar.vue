@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { markRaw } from 'vue'
 import {
-  mdiCogOutline,
-  mdiConsoleLine,
-  mdiFormatListBulleted,
-  mdiMenu,
-  mdiRobotOutline,
-  mdiViewDashboardOutline,
-} from '@mdi/js'
+  LayoutDashboard,
+  ListTree,
+  PanelLeft,
+  ScrollText,
+  Settings,
+  SquareSlash,
+  Bot,
+  X,
+} from '@lucide/vue'
 import NavItem from './NavItem.vue'
 import { PLUGIN_VERSION } from '../../version'
 import { useBridge } from '../../composables/useBridge'
@@ -16,45 +19,45 @@ defineProps<{
   rail?: boolean
   /** Title shown in the brand row (the view title). */
   title: string
-  toggleIcon: string
   toggleLabel: string
+  /** Mobile drawer: show a close icon instead of the panel toggle. */
+  mobile?: boolean
 }>()
 
 defineEmits<{ toggle: [] }>()
 
 const { t } = useBridge()
 
-// Class names and structure mirror the host's VerticalSidebar.vue so the
-// ported sidebar styles (scss/layout/_sidebar.scss + _app.scss) apply
-// identically, including rail mode.
+// Class names and structure mirror the host's VerticalSidebar.vue; icons are
+// Lucide components like the host sidebar (sidebarItem.ts).
 const mainItems = [
   {
     to: '/status',
-    icon: mdiViewDashboardOutline,
+    icon: markRaw(LayoutDashboard),
     labelKey: 'views.custom.nav.status',
     fallback: '状态概览',
   },
   {
     to: '/robots',
-    icon: mdiRobotOutline,
+    icon: markRaw(Bot),
     labelKey: 'views.custom.nav.robots',
     fallback: '机器人',
   },
   {
     to: '/panel',
-    icon: mdiFormatListBulleted,
+    icon: markRaw(SquareSlash),
     labelKey: 'views.custom.nav.panel',
     fallback: '指令面板',
   },
   {
     to: '/menu',
-    icon: mdiMenu,
+    icon: markRaw(ListTree),
     labelKey: 'views.custom.nav.menu',
     fallback: '自定义菜单',
   },
   {
     to: '/logs',
-    icon: mdiConsoleLine,
+    icon: markRaw(ScrollText),
     labelKey: 'views.custom.nav.logs',
     fallback: '日志',
   },
@@ -77,7 +80,7 @@ const mainItems = [
         :aria-label="toggleLabel"
         @click="$emit('toggle')"
       >
-        <v-icon :icon="toggleIcon" size="20" />
+        <component :is="mobile ? X : PanelLeft" :size="20" class="sidebar-lucide-icon" />
       </v-btn>
     </div>
 
@@ -105,7 +108,7 @@ const mainItems = [
             variant="text"
             :to="'/settings'"
           >
-            <v-icon :icon="mdiCogOutline" size="20" />
+            <Settings :size="20" class="sidebar-lucide-icon sidebar-footer-lucide-icon" />
             <span v-if="!rail" class="sidebar-footer-label">
               {{ t('views.custom.nav.settings', '设置') }}
             </span>
@@ -116,3 +119,11 @@ const mainItems = [
     </div>
   </div>
 </template>
+
+<style scoped>
+.sidebar-lucide-icon {
+  flex: 0 0 auto;
+  color: currentcolor;
+  stroke-width: 2;
+}
+</style>

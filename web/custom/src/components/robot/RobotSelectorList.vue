@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mdiRobotOutline } from '@mdi/js'
+import { Bot } from '@lucide/vue'
 import type { Robot } from '../../api/types'
 
 // Left-pane robot selector shared by the robots / panel / menu editors,
@@ -44,7 +44,7 @@ function keyOf(robot: Robot): string {
         @click="emit('update:selectedId', keyOf(robot))"
       >
         <span class="robot-selector-icon">
-          <v-icon :icon="mdiRobotOutline" size="18" />
+          <Bot :size="18" class="robot-selector-lucide-icon" />
         </span>
         <span class="robot-selector-text">
           <span class="robot-selector-name">{{ robot.name || robot.appid }}</span>
@@ -111,6 +111,10 @@ function keyOf(robot: Robot): string {
   border-radius: 50%;
   background: rgba(var(--v-theme-primary), 0.09);
   color: rgb(var(--v-theme-primary));
+}
+
+.robot-selector-lucide-icon {
+  stroke-width: 2;
 }
 
 .robot-selector-text {

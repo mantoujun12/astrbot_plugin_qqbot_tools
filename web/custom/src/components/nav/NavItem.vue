@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import type { Component } from 'vue'
 import { useBridge } from '../../composables/useBridge'
 
 const props = defineProps<{
   to: string
-  icon: string
+  /** Lucide icon component, matching the host dashboard's sidebar. */
+  icon: Component
   labelKey: string
   fallback: string
   /** In rail mode the title is hidden; a tooltip replaces it. */
@@ -27,10 +29,19 @@ const label = computed(() => t(props.labelKey, props.fallback))
         :style="{ '--indent-padding': '0px' }"
       >
         <template #prepend>
-          <v-icon :icon="icon" size="18" />
+          <component :is="icon" :size="18" class="sidebar-lucide-icon" />
         </template>
         <v-list-item-title>{{ label }}</v-list-item-title>
       </v-list-item>
     </template>
   </v-tooltip>
 </template>
+
+<style scoped>
+/* Host NavItem.vue convention for Lucide icons in the sidebar. */
+.sidebar-lucide-icon {
+  flex: 0 0 auto;
+  color: currentcolor;
+  stroke-width: 2;
+}
+</style>

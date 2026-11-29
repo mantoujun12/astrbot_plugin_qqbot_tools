@@ -281,7 +281,7 @@
       margin-inline-end: 0;
     }
 
-    .v-icon {
+    .sidebar-lucide-icon {
       margin: 0;
     }
   }
@@ -308,7 +308,8 @@
     padding: 0 !important;
     justify-content: center !important;
 
-    .v-icon {
+    .sidebar-footer-lucide-icon {
+      width: auto;
       margin: 0 !important;
     }
   }
@@ -350,7 +351,7 @@
   color: rgb(var(--v-theme-on-surface));
 }
 
-.sidebar-footer-btn .v-icon {
+.sidebar-footer-btn .sidebar-footer-lucide-icon {
   width: 20px;
   margin-inline-end: 12px;
 }
