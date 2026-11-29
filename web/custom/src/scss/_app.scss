@@ -222,8 +222,8 @@
 .dashboard-nav-item {
   min-height: 36px !important;
   margin-bottom: 2px !important;
-  padding-inline-start: calc(12px + var(--indent-padding, 0px) / 2) !important;
-  border-radius: var(--astrbot-radius-pill) !important;
+  padding-inline-start: calc(10px + var(--indent-padding, 0px) / 2) !important;
+  border-radius: var(--astrbot-radius-navigation) !important;
   color: rgba(var(--v-theme-on-surface), 0.76);
 }
 
@@ -272,7 +272,7 @@
     margin-bottom: 4px !important;
     margin-inline: auto;
     padding-inline: 0 !important;
-    border-radius: var(--astrbot-radius-pill) !important;
+    border-radius: var(--astrbot-radius-control) !important;
     justify-content: center;
     place-items: center;
 
@@ -338,7 +338,7 @@
   min-height: 36px;
   margin-bottom: 2px !important;
   padding-inline-start: 10px;
-  border-radius: var(--astrbot-radius-pill) !important;
+  border-radius: var(--astrbot-radius-navigation) !important;
   color: rgba(var(--v-theme-on-surface), 0.76);
   font-size: 0.875rem;
   font-weight: 500;
