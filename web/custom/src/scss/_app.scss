@@ -261,11 +261,14 @@
     padding: 2px 8px 12px !important;
   }
 
-  .dashboard-nav-item {
-    width: 40px;
-    min-width: 40px;
-    max-width: 40px;
-    min-height: 40px !important;
+  // Three-class selector + !important: the ported host rail block
+  // (.v-navigation-drawer--rail .listitem .v-list-item) pins width to 56px,
+  // which would otherwise win and leave the buttons flush with the edges.
+  .dashboard-sidebar-list .dashboard-nav-item {
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    min-height: 36px !important;
     margin-bottom: 4px !important;
     margin-inline: auto;
     padding-inline: 0 !important;
@@ -294,10 +297,10 @@
   }
 
   .sidebar-footer .sidebar-footer-btn {
-    width: 40px !important;
-    min-width: 40px !important;
-    max-width: 40px !important;
-    height: 40px;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px;
     margin-inline: auto;
     padding: 0 !important;
     justify-content: center !important;
