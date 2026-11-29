@@ -1,0 +1,9 @@
+# Generated files: written by `pnpm build` (web/custom), do not edit by hand.
+#
+# Merge with the built-in merge=binary driver: keep the current branch's
+# version on conflict instead of injecting conflict markers into JS/CSS, but
+# still mark it as a conflict so you rebuild instead of hand-merging bundles.
+# Do NOT use merge=ours — that driver is unconfigured by default and silently
+# degrades to a normal text merge, writing conflict markers into the bundle.
+# The correct fix: after a conflict, rebuild with `pnpm build` and `git add`.
+views/custom/** merge=binary linguist-generated=true

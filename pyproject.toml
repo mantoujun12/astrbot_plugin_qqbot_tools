@@ -1,0 +1,28 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# The plugin writes runtime state to
+# <AstrBot data>/plugin_data/astrbot_plugin_qqbot_tools/; the fallback path
+# lands in the working directory's data/, so exclude it from linting.
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle
+# F: pyflakes
+# I: isort
+# UP: pyupgrade
+# B: flake8-bugbear
+# S: flake8-bandit (S110 = try-except-pass)
+select = ["E", "W", "F", "I", "UP", "B", "S"]
+
+# Catching broad Exception is intentional in plugin code (third-party API and
+# file IO fault tolerance); each site logs via logger, so no per-line ignores.
+ignore = ["BLE001"]
+
+[tool.ruff.lint.per-file-ignores]
+# The entry point catches exceptions at the outermost layer to surface them.
+"main.py" = ["BLE001"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
