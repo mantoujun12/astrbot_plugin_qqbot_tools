@@ -18,6 +18,12 @@ export default defineConfig({
   // under /api/v1/plugins/<plugin>/views/<view>/_t/<token>/; only relative
   // paths resolve along that prefix, absolute /assets/... paths would 404.
   base: './',
+  server: {
+    // Dedicated dev port: 5173 is Vite's default and is commonly occupied by
+    // the AstrBot docs (VitePress) dev server, whose cached / ->
+    // /what-is-astrbot redirect then hijacks this view's dev URL.
+    port: 5178,
+  },
   build: {
     // The bundle lands directly in the plugin view directory; AstrBot only
     // scans <view>/index.html, so outDir must point at the view itself.
