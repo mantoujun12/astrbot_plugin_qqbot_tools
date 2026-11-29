@@ -57,4 +57,4 @@ pnpm build    # vue-tsc 类型检查 + Vite 打包，产物直接写入 views/cu
 
 ## 许可证
 
-[AGPL-3.0](LICENSE)
+[MIT LICENSE](LICENSE)
