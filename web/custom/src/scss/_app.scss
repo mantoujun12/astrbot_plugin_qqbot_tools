@@ -253,6 +253,61 @@
   line-height: 20px;
 }
 
+// Rail (collapsed) mode, tuned for this view's DOM: the ported host rules
+// assume the host's v-list-group markup and leave our items off-center, so
+// the geometry is restated here (equal specificity, later in the cascade).
+.v-navigation-drawer--rail {
+  .dashboard-sidebar-list {
+    padding: 2px 8px 12px !important;
+  }
+
+  .dashboard-nav-item {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    min-height: 40px !important;
+    margin-bottom: 4px !important;
+    margin-inline: auto;
+    padding-inline: 0 !important;
+    border-radius: var(--astrbot-radius-control) !important;
+    justify-content: center;
+    place-items: center;
+
+    .v-list-item__prepend {
+      width: auto;
+      margin-inline-end: 0;
+    }
+
+    .v-icon {
+      margin: 0;
+    }
+  }
+
+  .dashboard-sidebar-brand.collapsed {
+    min-height: 56px;
+    padding: 4px 0 2px;
+  }
+
+  .sidebar-footer {
+    align-items: center;
+    padding: 2px 8px 12px !important;
+  }
+
+  .sidebar-footer .sidebar-footer-btn {
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    height: 40px;
+    margin-inline: auto;
+    padding: 0 !important;
+    justify-content: center !important;
+
+    .v-icon {
+      margin: 0 !important;
+    }
+  }
+}
+
 .sidebar-footer-version {
   padding: 0 10px 12px;
   color: rgba(var(--v-theme-on-surface), 0.46);
