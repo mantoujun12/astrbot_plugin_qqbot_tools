@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// Host-style overview card (dashboard-shell.css): 34px icon chip on top,
+// then label / value / note.
 defineProps<{
   label: string
   value: string | number
@@ -8,12 +10,12 @@ defineProps<{
 </script>
 
 <template>
-  <v-card flat class="qc-stat-card pa-4" rounded="card">
-    <div class="qc-metric-label">{{ label }}</div>
-    <div class="qc-metric-value">{{ value }}</div>
-    <div v-if="note" class="qc-metric-note">{{ note }}</div>
-    <div v-if="icon" class="qc-stat-watermark">
-      <v-icon :icon="icon" size="56" />
+  <div class="dashboard-card dashboard-overview-card">
+    <div v-if="icon" class="dashboard-card-icon">
+      <v-icon :icon="icon" size="20" />
     </div>
-  </v-card>
+    <div class="dashboard-card-label">{{ label }}</div>
+    <div class="dashboard-card-value">{{ value }}</div>
+    <div v-if="note" class="dashboard-card-note">{{ note }}</div>
+  </div>
 </template>

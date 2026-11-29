@@ -2,22 +2,22 @@
 import { computed } from 'vue'
 import { isHexColor } from '../../theme'
 
+// Compact color control for config-form rows: swatch + text field. The row's
+// property-info column carries the label, so the field itself stays
+// label-less and hint-less.
 const props = defineProps<{
   modelValue: string
   label: string
-  hint?: string
   disabled?: boolean
 }>()
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 
-const error = computed(() =>
-  props.modelValue && !isHexColor(props.modelValue) ? props.hint ?? '' : '',
-)
+const error = computed(() => Boolean(props.modelValue) && !isHexColor(props.modelValue))
 </script>
 
 <template>
-  <div class="d-flex align-center ga-3">
+  <div class="qc-color-control">
     <input
       class="qc-color-swatch"
       type="color"
@@ -28,24 +28,27 @@ const error = computed(() =>
     />
     <v-text-field
       :model-value="modelValue"
-      :label="label"
-      :hint="hint"
-      :error-messages="error"
+      :aria-label="label"
+      :error="error"
       :disabled="disabled"
-      density="comfortable"
-      variant="outlined"
-      persistent-hint
-      hide-details="auto"
+      hide-details
       @update:model-value="emit('update:modelValue', $event)"
     />
   </div>
 </template>
 
 <style scoped>
+.qc-color-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
 .qc-color-swatch {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid rgba(var(--v-theme-borderLight), 0.6);
   border-radius: var(--astrbot-radius-control);

@@ -5,8 +5,15 @@ import vuetify from 'vite-plugin-vuetify'
 // https://vite.dev/config/
 export default defineConfig({
   // vuetify() must come after vue(), otherwise on-demand auto-import of
-  // Vuetify components/directives stops working.
-  plugins: [vue(), vuetify({ autoImport: true })],
+  // Vuetify components/directives stops working. styles.configFile injects
+  // our settings (the ported AstrBot Dashboard variables: radius tokens,
+  // typography scale, fonts) into every per-component sass compilation —
+  // without it, auto-imported component styles fall back to Vuetify 4
+  // defaults (4px radii, M3 type scale).
+  plugins: [
+    vue(),
+    vuetify({ autoImport: true, styles: { configFile: 'src/scss/settings.scss' } }),
+  ],
   // AstrBot loads plugin views in a sandboxed iframe and serves static assets
   // under /api/v1/plugins/<plugin>/views/<view>/_t/<token>/; only relative
   // paths resolve along that prefix, absolute /assets/... paths would 404.

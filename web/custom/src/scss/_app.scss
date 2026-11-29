@@ -1,12 +1,15 @@
 // View-specific layout scaffolding.
 //
-// Only page-level layout lives here (page container, header, stat cards,
-// sidebar brand, sync log, master-detail editors, log viewer). Vuetify
-// component styling comes from the ported AstrBot Dashboard style set —
-// do not restyle components here.
+// Page-level primitives (shell, header, cards, section titles, list rows,
+// overview grid, config-form rows) come from the ported host files _shell.scss
+// and _config-form.scss — do not duplicate them here. This file only keeps
+// what is specific to this plugin's views: the master-detail editors, the log
+// viewer, the sync log and the sidebar brand row.
+
+@use './variables' as *;
 
 // ---------------------------------------------------------------------------
-// Page scaffolding
+// Page + shell glue
 // ---------------------------------------------------------------------------
 
 .qc-page {
@@ -15,188 +18,28 @@
   --qc-subtle: rgba(var(--v-theme-on-surface), 0.56);
   --qc-border: rgba(var(--v-theme-borderLight), 0.36);
   min-height: 100%;
-  padding: 24px;
   background: rgb(var(--v-theme-background));
   color: var(--qc-text);
 }
 
-@media (max-width: 699.98px) {
-  .qc-page {
-    padding: 16px;
+// Host pages use `v-container fluid pa-4 pa-md-6` inside the shell; the view
+// is not a v-container, so the equivalent padding lives here.
+.qc-shell {
+  padding: 16px;
+}
+
+@media (min-width: 960px) {
+  .qc-shell {
+    padding: 24px;
   }
-}
-
-// Title block and actions side by side; the action group wraps as a whole
-// instead of squeezing buttons into multiple rows.
-.qc-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 12px 24px;
-  margin-bottom: 24px;
-}
-
-.qc-header-main {
-  flex: 1 1 260px;
-  min-width: 0;
-}
-
-.qc-header-actions {
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-}
-
-.qc-title {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.qc-subtitle {
-  margin: 4px 0 0;
-  max-width: 860px;
-  color: var(--qc-muted);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-@media (max-width: 900px) {
-  .qc-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  // The column direction turns flex-basis into height; reset it.
-  .qc-header-main {
-    flex-basis: auto;
-  }
-
-  .qc-header-actions {
-    margin-left: 0;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Stat cards
-// ---------------------------------------------------------------------------
-
-// Filled metric card: in the light theme surface == background, so mix in a
-// bit of on-surface to keep the card readable in both themes.
-.qc-stat-card {
-  position: relative;
-  overflow: hidden;
-  background: color-mix(in srgb, rgb(var(--v-theme-surface)) 95%, rgb(var(--v-theme-on-surface)));
-}
-
-.qc-stat-watermark {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  display: flex;
-  color: rgb(var(--v-theme-primary));
-  opacity: 0.2;
-  pointer-events: none;
-}
-
-.qc-metric-label {
-  color: var(--qc-muted);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.qc-metric-value {
-  margin-top: 8px;
-  font-size: clamp(24px, 2vw, 34px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-}
-
-.qc-metric-note {
-  margin-top: 8px;
-  color: var(--qc-subtle);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-// ---------------------------------------------------------------------------
-// Sidebar brand row and version footer
-// ---------------------------------------------------------------------------
-
-.qc-sidebar-brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 50px;
-  padding: 0 16px 2px 24px;
-}
-
-.qc-sidebar-brand--rail {
-  width: 56px;
-  justify-content: center;
-  padding: 0 0 2px;
-}
-
-.qc-sidebar-brand-title {
-  min-width: 0;
-  overflow: hidden;
-  color: rgb(var(--v-theme-on-surface));
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.05;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.qc-sidebar-brand-toggle {
-  color: rgba(var(--v-theme-on-surface), 0.56);
-}
-
-.qc-sidebar-brand-toggle:hover {
-  color: rgba(var(--v-theme-on-surface), 0.9);
-}
-
-.qc-sidebar-version {
-  padding: 0 10px 12px;
-  color: rgba(var(--v-theme-on-surface), 0.46);
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-// ---------------------------------------------------------------------------
-// Sync progress log
-// ---------------------------------------------------------------------------
-
-.qc-sync-log {
-  max-height: 220px;
-  overflow: auto;
-  padding: 12px 14px;
-  border: 1px solid var(--qc-border);
-  border-radius: 12px;
-  background: rgba(128, 128, 128, 0.06);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.75rem;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  word-break: break-word;
 }
 
 // ---------------------------------------------------------------------------
 // Master-detail editors (robots / panel / menu pages)
 // ---------------------------------------------------------------------------
 
-// The editor pages stay within the viewport: the header stays put while the
-// list and the editor scroll independently on wide screens.
+// Editor pages stay within the viewport: the header stays put while the list
+// and the detail pane scroll independently on wide screens.
 .qc-editor-page {
   display: flex;
   flex-direction: column;
@@ -206,9 +49,17 @@
   overflow: hidden;
 }
 
-.qc-editor-page > .qc-header,
-.qc-editor-page > .v-alert,
-.qc-editor-page > .v-progress-linear {
+.qc-editor-page > .dashboard-shell {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.qc-editor-page .dashboard-header,
+.qc-editor-page .v-alert,
+.qc-editor-page .v-progress-linear {
   flex: 0 0 auto;
 }
 
@@ -218,9 +69,6 @@
   align-items: stretch;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--qc-border);
-  border-radius: var(--astrbot-radius-card);
-  background: rgb(var(--v-theme-surface));
 }
 
 .qc-editor-list {
@@ -301,29 +149,67 @@
   border-radius: var(--astrbot-radius-control);
 }
 
-.qc-list-row {
+// ---------------------------------------------------------------------------
+// Sync progress log
+// ---------------------------------------------------------------------------
+
+.qc-sync-log {
+  max-height: 220px;
+  overflow: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--qc-border);
+  border-radius: var(--astrbot-radius-control);
+  background: rgba(128, 128, 128, 0.06);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+// ---------------------------------------------------------------------------
+// Sidebar brand row and version footer
+// ---------------------------------------------------------------------------
+
+.qc-sidebar-brand {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 16px 2px 24px;
+}
+
+.qc-sidebar-brand--rail {
+  width: 56px;
+  justify-content: center;
+  padding: 0 0 2px;
+}
+
+.qc-sidebar-brand-title {
   min-width: 0;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--qc-border);
-  font-size: 0.875rem;
-}
-
-.qc-list-row:last-child {
-  border-bottom: 0;
-}
-
-.qc-row-main {
-  min-width: 0;
-}
-
-.qc-list-label {
   overflow: hidden;
-  color: var(--qc-text);
+  color: rgb(var(--v-theme-on-surface));
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.05;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qc-sidebar-brand-toggle {
+  color: rgba(var(--v-theme-on-surface), 0.56);
+}
+
+.qc-sidebar-brand-toggle:hover {
+  color: rgba(var(--v-theme-on-surface), 0.9);
+}
+
+.qc-sidebar-version {
+  padding: 0 10px 12px;
+  color: rgba(var(--v-theme-on-surface), 0.46);
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -340,8 +226,16 @@
   overflow: hidden;
 }
 
-.qc-logs-page > .qc-header,
-.qc-logs-page > .v-alert {
+.qc-logs-page > .dashboard-shell {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.qc-logs-page .dashboard-header,
+.qc-logs-page .v-alert {
   flex: 0 0 auto;
 }
 
@@ -359,7 +253,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
-  padding: 16px 18px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--qc-border);
 }
 
@@ -367,7 +261,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 8px 16px;
   margin-left: auto;
 }
 

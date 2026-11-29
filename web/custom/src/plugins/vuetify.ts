@@ -23,6 +23,18 @@ export const vuetify = createVuetify({
     // Tighter grid gutters: Vuetify defaults to 24px, the host page layer
     // uses a 16px gap. Set in defaults so every v-row picks it up.
     VRow: { density: 'comfortable' },
+    // Component defaults aligned with the host dashboard's plugins/vuetify.ts,
+    // plus form controls and the host's switch usage (inset + compact).
+    VCard: { rounded: 'card' },
+    VTextField: { rounded: 'control', variant: 'outlined', density: 'comfortable' },
+    VSelect: { rounded: 'control', variant: 'outlined', density: 'comfortable' },
+    VTextarea: { rounded: 'control', variant: 'outlined', density: 'comfortable' },
+    VBtnToggle: { rounded: 'control' },
+    VBtnGroup: { rounded: 'control' },
+    VSnackbar: { rounded: 'lg', elevation: 6 },
+    VTooltip: { location: 'top' },
+    VSwitch: { color: 'primary', density: 'compact', inset: true, hideDetails: true },
+    VCheckbox: { color: 'primary', density: 'compact', hideDetails: true },
   },
   theme: {
     defaultTheme: THEME_LIGHT,

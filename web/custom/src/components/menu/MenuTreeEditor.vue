@@ -205,8 +205,6 @@ function typeLabel(type: MenuItemType): string {
           <v-text-field
             :model-value="node.entry.name"
             :label="t('views.custom.menu.item.name', '名称')"
-            variant="outlined"
-            density="comfortable"
             hide-details="auto"
             :disabled="disabled"
             @update:model-value="patchEntry(node.index, { name: $event })"
@@ -216,8 +214,6 @@ function typeLabel(type: MenuItemType): string {
           <v-text-field
             :model-value="node.entry.message"
             :label="t('views.custom.menu.item.message', '消息内容')"
-            variant="outlined"
-            density="comfortable"
             hide-details="auto"
             :disabled="disabled"
             @update:model-value="patchEntry(node.index, { message: $event })"
@@ -229,8 +225,6 @@ function typeLabel(type: MenuItemType): string {
             :label="t('views.custom.menu.item.link', '链接')"
             :hint="linkHint(node.entry)"
             persistent-hint
-            variant="outlined"
-            density="comfortable"
             hide-details="auto"
             :disabled="disabled"
             @update:model-value="patchEntry(node.index, { link: $event })"
@@ -241,19 +235,15 @@ function typeLabel(type: MenuItemType): string {
             <v-text-field
               :model-value="node.entry.switch_id"
               :label="t('views.custom.menu.item.switchId', '开关标识 (switch_id)')"
-              variant="outlined"
-              density="comfortable"
               hide-details="auto"
               :disabled="disabled"
               @update:model-value="patchEntry(node.index, { switch_id: $event })"
             />
           </v-col>
           <v-col cols="12" md="3" class="d-flex align-center">
-            <v-checkbox
+            <v-switch
               :model-value="node.entry.default"
               :label="t('views.custom.menu.item.switchDefault', '默认打开')"
-              density="comfortable"
-              hide-details
               :disabled="disabled"
               @update:model-value="patchEntry(node.index, { default: Boolean($event) })"
             />
@@ -284,8 +274,6 @@ function typeLabel(type: MenuItemType): string {
                 :model-value="child.entry.type"
                 :items="typeOptions.filter((option) => option.value !== 'menu' && option.value !== 'switch')"
                 :label="t('views.custom.menu.item.type', '类型')"
-                variant="outlined"
-                density="comfortable"
                 hide-details="auto"
                 :disabled="disabled"
                 @update:model-value="patchEntry(child.index, { type: $event })"
@@ -295,8 +283,6 @@ function typeLabel(type: MenuItemType): string {
               <v-text-field
                 :model-value="child.entry.name"
                 :label="t('views.custom.menu.item.name', '名称')"
-                variant="outlined"
-                density="comfortable"
                 hide-details="auto"
                 :disabled="disabled"
                 @update:model-value="patchEntry(child.index, { name: $event })"
@@ -306,8 +292,6 @@ function typeLabel(type: MenuItemType): string {
               <v-text-field
                 :model-value="child.entry.message"
                 :label="t('views.custom.menu.item.message', '消息内容')"
-                variant="outlined"
-                density="comfortable"
                 hide-details="auto"
                 :disabled="disabled"
                 @update:model-value="patchEntry(child.index, { message: $event })"
@@ -319,8 +303,6 @@ function typeLabel(type: MenuItemType): string {
                 :label="t('views.custom.menu.item.link', '链接')"
                 :hint="linkHint(child.entry)"
                 persistent-hint
-                variant="outlined"
-                density="comfortable"
                 hide-details="auto"
                 :disabled="disabled"
                 @update:model-value="patchEntry(child.index, { link: $event })"

@@ -30,6 +30,9 @@
 
 @use './pages/dashboards';
 
+@use './shell';
+@use './config-form';
+
 @use './app';
 
 html,

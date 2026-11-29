@@ -13,7 +13,7 @@ const LANGUAGE_OPTIONS = [
   { value: 'ja-JP', title: '日本語' },
 ]
 
-const { t, hasBackend } = useBridge()
+const { t, hasBackend, isDark } = useBridge()
 const theme = useTheme()
 
 const language = ref('zh-CN')
@@ -73,76 +73,93 @@ async function onSave(): Promise<void> {
 </script>
 
 <template>
-  <div class="qc-page">
-    <header class="qc-header">
-      <div class="qc-header-main">
-        <h1 class="qc-title">{{ t('views.custom.settings.title', '设置') }}</h1>
-        <p class="qc-subtitle">
-          {{ t('views.custom.settings.subtitle', '插件日志语言与视图外观。') }}
-        </p>
-      </div>
-      <div class="qc-header-actions">
-        <v-btn
-          color="primary"
-          variant="flat"
-          :loading="saving"
-          :disabled="!hasBackend || loading"
-          @click="onSave"
-        >
-          {{ saving ? t('views.custom.common.saving', '保存中…') : t('views.custom.common.save', '保存') }}
-        </v-btn>
-      </div>
-    </header>
-
-    <v-alert
-      v-if="!hasBackend"
-      type="info"
-      variant="tonal"
-      class="mb-4"
-      :text="t('views.custom.common.mockBanner', '本地开发模式：未连接 AstrBot，当前展示为模拟数据，保存与同步不可用。')"
-    />
-    <v-alert v-if="loadError" type="error" variant="tonal" class="mb-4" :text="loadError" />
-    <v-progress-linear v-if="loading" indeterminate color="primary" class="mb-4" rounded />
-
-    <v-card flat border rounded="card">
-      <v-card-text>
-        <v-select
-          v-model="language"
-          :items="LANGUAGE_OPTIONS"
-          :label="t('views.custom.settings.language', '日志语言')"
-          :hint="t('views.custom.settings.languageHint', '仅影响插件日志输出语言。')"
-          persistent-hint
-          variant="outlined"
-          density="comfortable"
-          class="mb-6"
-          :disabled="!hasBackend"
-        />
-
-        <div class="text-subtitle-1 mb-1">
-          {{ t('views.custom.settings.primaryColor', '主色') }}
+  <div class="dashboard-page qc-page" :class="{ 'is-dark': isDark }">
+    <div class="dashboard-shell qc-shell">
+      <div class="dashboard-header">
+        <div class="dashboard-header-main">
+          <h1 class="dashboard-title">{{ t('views.custom.settings.title', '设置') }}</h1>
+          <div class="dashboard-subtitle">
+            {{ t('views.custom.settings.subtitle', '插件日志语言与视图外观。') }}
+          </div>
         </div>
-        <ThemeColorField
-          v-model="primaryColor"
-          :label="t('views.custom.settings.primaryColor', '主色')"
-          :hint="t('views.custom.settings.colorHint', '使用 #RRGGBB 格式。')"
-          :disabled="!hasBackend"
-          class="mb-4"
-        />
-
-        <div class="text-subtitle-1 mb-1">
-          {{ t('views.custom.settings.secondaryColor', '辅助色') }}
+        <div class="dashboard-header-actions">
+          <v-btn color="primary" variant="flat" :loading="saving" :disabled="!hasBackend || loading" @click="onSave">
+            {{ saving ? t('views.custom.common.saving', '保存中…') : t('views.custom.common.save', '保存') }}
+          </v-btn>
         </div>
-        <ThemeColorField
-          v-model="secondaryColor"
-          :label="t('views.custom.settings.secondaryColor', '辅助色')"
-          :hint="t('views.custom.settings.colorHint', '使用 #RRGGBB 格式。')"
-          :disabled="!hasBackend"
-        />
-      </v-card-text>
-    </v-card>
+      </div>
 
-    <v-snackbar v-model="snackbar" :color="snackbarColor" :timeout="4000">
-      {{ snackbarText }}
-    </v-snackbar>
+      <v-alert
+        v-if="!hasBackend"
+        type="info"
+        variant="tonal"
+        class="mb-4"
+        :text="t('views.custom.common.mockBanner', '本地开发模式：未连接 AstrBot，当前展示为模拟数据，保存与同步不可用。')"
+      />
+      <v-alert v-if="loadError" type="error" variant="tonal" class="mb-4" :text="loadError" />
+      <v-progress-linear v-if="loading" indeterminate color="primary" class="mb-4" rounded />
+
+      <!-- Host config-form layout: property info on the left, control on the
+           right (scss/_config-form.scss). -->
+      <div class="dashboard-card config-form">
+        <v-row class="config-row">
+          <v-col cols="12" sm="7" class="property-info">
+            <div class="property-name">{{ t('views.custom.settings.language', '日志语言') }}</div>
+            <div class="property-hint">
+              {{ t('views.custom.settings.languageHint', '仅影响插件日志输出语言。') }}
+            </div>
+          </v-col>
+          <v-col cols="12" sm="5" class="config-input">
+            <v-select
+              v-model="language"
+              :items="LANGUAGE_OPTIONS"
+              :aria-label="t('views.custom.settings.language', '日志语言')"
+              hide-details
+              :disabled="!hasBackend"
+            />
+          </v-col>
+        </v-row>
+
+        <v-divider class="config-divider" />
+
+        <v-row class="config-row">
+          <v-col cols="12" sm="7" class="property-info">
+            <div class="property-name">{{ t('views.custom.settings.primaryColor', '主色') }}</div>
+            <div class="property-hint">
+              {{ t('views.custom.settings.colorHint', '使用 #RRGGBB 格式。') }}
+            </div>
+          </v-col>
+          <v-col cols="12" sm="5" class="config-input">
+            <ThemeColorField
+              v-model="primaryColor"
+              :label="t('views.custom.settings.primaryColor', '主色')"
+              :disabled="!hasBackend"
+            />
+          </v-col>
+        </v-row>
+
+        <v-divider class="config-divider" />
+
+        <v-row class="config-row">
+          <v-col cols="12" sm="7" class="property-info">
+            <div class="property-name">{{ t('views.custom.settings.secondaryColor', '辅助色') }}</div>
+            <div class="property-hint">
+              {{ t('views.custom.settings.colorHint', '使用 #RRGGBB 格式。') }}
+            </div>
+          </v-col>
+          <v-col cols="12" sm="5" class="config-input">
+            <ThemeColorField
+              v-model="secondaryColor"
+              :label="t('views.custom.settings.secondaryColor', '辅助色')"
+              :disabled="!hasBackend"
+            />
+          </v-col>
+        </v-row>
+      </div>
+
+      <v-snackbar v-model="snackbar" :color="snackbarColor" :timeout="4000">
+        {{ snackbarText }}
+      </v-snackbar>
+    </div>
   </div>
 </template>

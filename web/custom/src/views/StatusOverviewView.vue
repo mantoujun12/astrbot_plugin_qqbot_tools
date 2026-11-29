@@ -13,7 +13,7 @@ import { useBridge } from '../composables/useBridge'
 import { useSyncRun } from '../composables/useSyncRun'
 import type { SceneKey, StatusResponse, SyncTarget } from '../api/types'
 
-const { t, hasBackend } = useBridge()
+const { t, hasBackend, isDark } = useBridge()
 const { state: syncState, available, running, start, attach, retry } = useSyncRun()
 
 const status = ref<StatusResponse | null>(null)
@@ -135,44 +135,49 @@ function menuStateColor(menu: { enabled: boolean; synced: boolean }): string {
 </script>
 
 <template>
-  <div class="qc-page">
-    <header class="qc-header">
-      <div class="qc-header-main">
-        <h1 class="qc-title">{{ t('views.custom.status.title', '状态概览') }}</h1>
-        <p class="qc-subtitle">
-          {{ t('views.custom.status.subtitle', '查看机器人配置与同步状态，并手动触发同步。') }}
-        </p>
+  <div class="dashboard-page qc-page" :class="{ 'is-dark': isDark }">
+    <div class="dashboard-shell qc-shell">
+      <div class="dashboard-header">
+        <div class="dashboard-header-main">
+          <h1 class="dashboard-title">{{ t('views.custom.status.title', '状态概览') }}</h1>
+          <div class="dashboard-subtitle">
+            {{ t('views.custom.status.subtitle', '查看机器人配置与同步状态，并手动触发同步。') }}
+          </div>
+        </div>
+        <div class="dashboard-header-actions">
+          <v-btn variant="tonal" :prepend-icon="mdiSync" :loading="loading" @click="load">
+            {{ t('views.custom.common.refresh', '刷新') }}
+          </v-btn>
+        </div>
       </div>
-      <div class="qc-header-actions">
-        <v-btn
-          variant="tonal"
-          :prepend-icon="mdiSync"
-          :loading="loading"
-          @click="load"
-        >
-          {{ t('views.custom.common.refresh', '刷新') }}
-        </v-btn>
+
+      <v-alert
+        v-if="!hasBackend"
+        type="info"
+        variant="tonal"
+        class="mb-4"
+        :text="t('views.custom.common.mockBanner', '本地开发模式：未连接 AstrBot，当前展示为模拟数据，保存与同步不可用。')"
+      />
+      <v-alert v-if="error" type="error" variant="tonal" class="mb-4" :text="error" />
+
+      <div class="dashboard-overview-grid">
+        <StatCard
+          v-for="card in cards"
+          :key="card.key"
+          :label="card.label"
+          :value="card.value"
+          :icon="card.icon"
+        />
       </div>
-    </header>
 
-    <v-alert
-      v-if="!hasBackend"
-      type="info"
-      variant="tonal"
-      class="mb-4"
-      :text="t('views.custom.common.mockBanner', '本地开发模式：未连接 AstrBot，当前展示为模拟数据，保存与同步不可用。')"
-    />
-    <v-alert v-if="error" type="error" variant="tonal" class="mb-4" :text="error" />
-
-    <v-row>
-      <v-col v-for="card in cards" :key="card.key" cols="6" md="3">
-        <StatCard :label="card.label" :value="card.value" :icon="card.icon" />
-      </v-col>
-    </v-row>
-
-    <v-card flat border class="mt-4" rounded="card">
-      <v-card-title>{{ t('views.custom.status.sync.title', '同步') }}</v-card-title>
-      <v-card-text>
+      <div class="dashboard-card dashboard-card--padded mb-5">
+        <div class="dashboard-section-head">
+          <div>
+            <div class="dashboard-section-title">
+              {{ t('views.custom.status.sync.title', '同步') }}
+            </div>
+          </div>
+        </div>
         <div class="d-flex flex-wrap align-center ga-3 mb-4">
           <v-btn
             v-for="button in syncButtons"
@@ -185,48 +190,43 @@ function menuStateColor(menu: { enabled: boolean; synced: boolean }): string {
           >
             {{ t(button.key, button.fallback) }}
           </v-btn>
-          <v-btn
-            v-if="syncState.status === 'failed'"
-            variant="text"
-            @click="retry(() => void load())"
-          >
+          <v-btn v-if="syncState.status === 'failed'" variant="text" @click="retry(() => void load())">
             {{ t('views.custom.common.retry', '重试') }}
           </v-btn>
         </div>
         <div class="text-body-2 mb-2">{{ syncStatusText }}</div>
-        <v-progress-linear
-          v-if="running"
-          indeterminate
-          color="primary"
-          class="mb-3"
-          rounded
-        />
+        <v-progress-linear v-if="running" indeterminate color="primary" class="mb-3" rounded />
         <div v-if="syncState.messages.length" class="qc-sync-log">
-          <div v-for="(message, index) in syncState.messages" :key="index" class="qc-sync-log-line">
+          <div v-for="(message, index) in syncState.messages" :key="index">
             {{ message }}
           </div>
         </div>
-      </v-card-text>
-    </v-card>
+      </div>
 
-    <v-card flat border class="mt-4" rounded="card">
-      <v-card-title>{{ t('views.custom.status.robots.title', '机器人状态') }}</v-card-title>
-      <v-card-text>
+      <div class="dashboard-card dashboard-card--padded">
+        <div class="dashboard-section-head">
+          <div>
+            <div class="dashboard-section-title">
+              {{ t('views.custom.status.robots.title', '机器人状态') }}
+            </div>
+          </div>
+        </div>
+
         <div v-if="!status?.robots.length" class="qc-logs-empty">
           <div class="qc-logs-empty-title">
             {{ t('views.custom.status.robots.empty.title', '还没有配置机器人') }}
           </div>
-          <p class="qc-subtitle text-center">
+          <div class="dashboard-subtitle text-center">
             {{ t('views.custom.status.robots.empty.desc', '先到「机器人」页添加 QQ 官方机器人凭证，再配置指令面板与自定义菜单。') }}
-          </p>
+          </div>
           <v-btn color="primary" variant="tonal" class="mt-3" to="/robots">
             {{ t('views.custom.status.robots.goRobots', '去添加机器人') }}
           </v-btn>
         </div>
 
-        <div v-for="robot in status?.robots ?? []" :key="robot.id" class="qc-list-row">
+        <div v-for="robot in status?.robots ?? []" :key="robot.id" class="dashboard-list-row">
           <div class="qc-row-main">
-            <div class="qc-list-label font-weight-medium">{{ robot.name || robot.appid }}</div>
+            <div class="dashboard-list-label font-weight-medium">{{ robot.name || robot.appid }}</div>
             <div class="text-caption" style="color: var(--qc-subtle)">
               {{ robot.appid }} · {{ robot.platform }}
             </div>
@@ -251,7 +251,20 @@ function menuStateColor(menu: { enabled: boolean; synced: boolean }): string {
             </v-chip>
           </div>
         </div>
-      </v-card-text>
-    </v-card>
+      </div>
+    </div>
   </div>
 </template>
+
+<style scoped>
+/* Row content column inside dashboard-list-row (flex row from _shell.scss). */
+.qc-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dashboard-list-row {
+  align-items: flex-start;
+  padding: 14px 0;
+}
+</style>

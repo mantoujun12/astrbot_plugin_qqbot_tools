@@ -1,1 +1,0 @@
-import{Wt as e}from"./index.js";var t=e(`v-spacer`,`div`,`VSpacer`);export{t};
