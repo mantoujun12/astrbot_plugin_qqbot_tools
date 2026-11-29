@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { mdiDeleteOutline, mdiPlus, mdiRobotOutline } from '@mdi/js'
+import { mdiDeleteOutline, mdiPlus } from '@mdi/js'
+import RobotSelectorList from '../components/robot/RobotSelectorList.vue'
 import { useBridge } from '../composables/useBridge'
 import { emptyRobot, useRobotsConfig } from '../composables/useRobotsConfig'
 
@@ -151,30 +152,14 @@ const platformOptions = [
       </div>
 
       <div v-else-if="robots.length" class="dashboard-card qc-editor-shell">
-        <div class="qc-editor-list">
-          <div class="qc-editor-list-header">
-            <v-select
-              class="qc-editor-select"
-              :model-value="selected ? keyOf(selected) : ''"
-              :items="robots.map((robot) => ({ value: keyOf(robot), title: robot.name || robot.appid }))"
-              hide-details
-              @update:model-value="selectedId = $event"
-            />
-          </div>
-          <v-list class="qc-editor-list-items" nav density="comfortable">
-            <v-list-item
-              v-for="robot in robots"
-              :key="keyOf(robot)"
-              :active="selected ? keyOf(selected) === keyOf(robot) : false"
-              rounded
-              :prepend-icon="mdiRobotOutline"
-              @click="select(robot)"
-            >
-              <v-list-item-title>{{ robot.name || robot.appid }}</v-list-item-title>
-              <v-list-item-subtitle>{{ robot.appid }} · {{ robot.platform }}</v-list-item-subtitle>
-            </v-list-item>
-          </v-list>
-        </div>
+        <RobotSelectorList
+          :robots="robots"
+          :selected-id="selected ? keyOf(selected) : ''"
+          :item-key="keyOf"
+          :label="t('views.custom.panel.selectRobot', '选择机器人')"
+          show-platform
+          @update:selected-id="selectedId = $event"
+        />
 
         <div v-if="selected" class="qc-editor-detail">
           <div class="dashboard-section-head">

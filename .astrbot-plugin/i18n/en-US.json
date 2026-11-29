@@ -141,7 +141,8 @@
       "status.metrics.robotsNote": "Robots with configured credentials",
       "status.metrics.panelScenesNote": "Enabled command panel scenes",
       "status.metrics.panelItemsNote": "Total commands to write into panels",
-      "status.metrics.menuItemsNote": "Total C2C custom menu items"
+      "status.metrics.menuItemsNote": "Total C2C custom menu items",
+      "logs.search": "Search logs"
     }
   }
 }

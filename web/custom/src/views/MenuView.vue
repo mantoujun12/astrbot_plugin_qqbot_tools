@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import RobotSelectorList from '../components/robot/RobotSelectorList.vue'
 import { useBridge } from '../composables/useBridge'
 import { useRobotsConfig } from '../composables/useRobotsConfig'
 import MenuTreeEditor from '../components/menu/MenuTreeEditor.vue'
@@ -94,32 +95,12 @@ async function onSave(): Promise<void> {
       </div>
 
       <div v-else-if="robots.length" class="dashboard-card qc-editor-shell">
-        <div class="qc-editor-list">
-          <div class="qc-editor-list-header">
-            <div class="text-caption mb-2" style="color: var(--qc-subtle)">
-              {{ t('views.custom.menu.selectRobot', '选择机器人') }}
-            </div>
-            <v-select
-              class="qc-editor-select"
-              :model-value="selected?.id ?? ''"
-              :items="robots.map((robot) => ({ value: robot.id, title: robot.name || robot.appid }))"
-              hide-details
-              @update:model-value="selectedId = $event"
-            />
-          </div>
-          <v-list class="qc-editor-list-items" nav density="comfortable">
-            <v-list-item
-              v-for="robot in robots"
-              :key="robot.id"
-              :active="selected?.id === robot.id"
-              rounded
-              @click="selectedId = robot.id"
-            >
-              <v-list-item-title>{{ robot.name || robot.appid }}</v-list-item-title>
-              <v-list-item-subtitle>{{ robot.appid }}</v-list-item-subtitle>
-            </v-list-item>
-          </v-list>
-        </div>
+        <RobotSelectorList
+          :robots="robots"
+          :selected-id="selected?.id ?? ''"
+          :label="t('views.custom.menu.selectRobot', '选择机器人')"
+          @update:selected-id="selectedId = $event"
+        />
 
         <div v-if="selected" class="qc-editor-detail">
           <v-switch v-model="selected.menu.enabled" :label="t('views.custom.menu.enable', '启用私聊自定义菜单')" class="mb-2" />

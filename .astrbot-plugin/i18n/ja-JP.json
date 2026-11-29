@@ -141,7 +141,8 @@
       "status.metrics.robotsNote": "認証情報を設定済みのロボット",
       "status.metrics.panelScenesNote": "有効なコマンドパネルシーン",
       "status.metrics.panelItemsNote": "パネルに書き込むコマンド総数",
-      "status.metrics.menuItemsNote": "C2C カスタムメニュー項目の総数"
+      "status.metrics.menuItemsNote": "C2C カスタムメニュー項目の総数",
+      "logs.search": "ログを検索"
     }
   }
 }

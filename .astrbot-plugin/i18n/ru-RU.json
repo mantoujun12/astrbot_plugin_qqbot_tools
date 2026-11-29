@@ -141,7 +141,8 @@
       "status.metrics.robotsNote": "Роботы с настроенными учётными данными",
       "status.metrics.panelScenesNote": "Включённые сцены командной панели",
       "status.metrics.panelItemsNote": "Всего команд для записи в панели",
-      "status.metrics.menuItemsNote": "Всего пунктов C2C-меню"
+      "status.metrics.menuItemsNote": "Всего пунктов C2C-меню",
+      "logs.search": "Поиск по логам"
     }
   }
 }
