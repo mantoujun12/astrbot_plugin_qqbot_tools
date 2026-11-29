@@ -143,7 +143,13 @@
       "settings.languageHint": "プラグインログの出力言語のみに影響します。",
       "settings.primaryColor": "プライマリカラー",
       "settings.secondaryColor": "セカンダリカラー",
-      "settings.colorHint": "#RRGGBB 形式で入力してください。"
+      "settings.colorHint": "#RRGGBB 形式で入力してください。",
+      "status.metrics.robotsNote": "認証情報を設定済みのロボット",
+      "status.metrics.panelScenesNote": "有効なコマンドパネルシーン",
+      "status.metrics.panelItemsNote": "パネルに書き込むコマンド総数",
+      "status.metrics.menuItemsNote": "C2C カスタムメニュー項目の総数",
+      "status.sync.subtitle": "設定を QQ 公式ロボットに書き込み、進捗をリアルタイム表示します。",
+      "status.robots.subtitle": "ロボットごとのパネルとメニューの同期状況。"
     }
   }
 }

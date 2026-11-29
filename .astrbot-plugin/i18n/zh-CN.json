@@ -143,7 +143,13 @@
       "settings.languageHint": "仅影响插件日志输出语言。",
       "settings.primaryColor": "主色",
       "settings.secondaryColor": "辅助色",
-      "settings.colorHint": "使用 #RRGGBB 格式。"
+      "settings.colorHint": "使用 #RRGGBB 格式。",
+      "status.metrics.robotsNote": "已配置凭证的机器人",
+      "status.metrics.panelScenesNote": "已启用的指令面板场景",
+      "status.metrics.panelItemsNote": "将写入面板的指令总数",
+      "status.metrics.menuItemsNote": "私聊自定义菜单项总数",
+      "status.sync.subtitle": "将配置写入 QQ 官方机器人，进度实时显示。",
+      "status.robots.subtitle": "各机器人指令面板与自定义菜单的同步情况。"
     }
   }
 }

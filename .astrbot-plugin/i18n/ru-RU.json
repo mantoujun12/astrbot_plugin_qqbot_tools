@@ -143,7 +143,13 @@
       "settings.languageHint": "Влияет только на язык логов плагина.",
       "settings.primaryColor": "Основной цвет",
       "settings.secondaryColor": "Дополнительный цвет",
-      "settings.colorHint": "Используйте формат #RRGGBB."
+      "settings.colorHint": "Используйте формат #RRGGBB.",
+      "status.metrics.robotsNote": "Роботы с настроенными учётными данными",
+      "status.metrics.panelScenesNote": "Включённые сцены командной панели",
+      "status.metrics.panelItemsNote": "Всего команд для записи в панели",
+      "status.metrics.menuItemsNote": "Всего пунктов C2C-меню",
+      "status.sync.subtitle": "Запись конфигурации в QQ-ботов с живым прогрессом.",
+      "status.robots.subtitle": "Состояние синхронизации панелей и меню по роботам."
     }
   }
 }

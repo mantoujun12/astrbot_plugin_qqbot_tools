@@ -7,7 +7,7 @@ const props = defineProps<{
   icon: string
   labelKey: string
   fallback: string
-  /** In rail mode the title is hidden by Vuetify; a tooltip replaces it. */
+  /** In rail mode the title is hidden; a tooltip replaces it. */
   rail?: boolean
 }>()
 
@@ -17,12 +17,12 @@ const label = computed(() => t(props.labelKey, props.fallback))
 </script>
 
 <template>
-  <v-tooltip :disabled="!rail" location="right" :open-delay="0" :text="label">
+  <v-tooltip :disabled="!rail" location="right" :open-delay="0" :text="label" content-class="sidebar-rail-tooltip">
     <template #activator="{ props: tooltipProps }">
       <v-list-item
         v-bind="tooltipProps"
+        class="dashboard-nav-item"
         :to="to"
-        rounded
         :aria-label="label"
         :style="{ '--indent-padding': '0px' }"
       >

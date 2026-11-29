@@ -168,10 +168,10 @@
 }
 
 // ---------------------------------------------------------------------------
-// Sidebar brand row and version footer
+// Sidebar (host VerticalSidebar.vue specs)
 // ---------------------------------------------------------------------------
 
-.qc-sidebar-brand {
+.dashboard-sidebar-brand {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -180,37 +180,91 @@
   padding: 0 16px 2px 24px;
 }
 
-.qc-sidebar-brand--rail {
+.dashboard-sidebar-brand.collapsed {
   width: 56px;
   justify-content: center;
   padding: 0 0 2px;
 }
 
-.qc-sidebar-brand-title {
+.dashboard-sidebar-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
   overflow: hidden;
-  color: rgb(var(--v-theme-on-surface));
-  font-size: 18px;
-  font-weight: 800;
   line-height: 1.05;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.qc-sidebar-brand-toggle {
+.dashboard-sidebar-brand-name {
+  color: rgb(var(--v-theme-on-surface));
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.dashboard-sidebar-brand-toggle {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
   color: rgba(var(--v-theme-on-surface), 0.56);
 }
 
-.qc-sidebar-brand-toggle:hover {
+.dashboard-sidebar-brand-toggle:hover {
   color: rgba(var(--v-theme-on-surface), 0.9);
 }
 
-.qc-sidebar-version {
+// Compact list inset from the drawer edges, matching the host.
+.dashboard-sidebar-list {
+  padding: 2px 16px 12px !important;
+}
+
+.dashboard-nav-item {
+  min-height: 36px !important;
+  margin-bottom: 2px !important;
+  padding-inline-start: calc(10px + var(--indent-padding, 0px) / 2) !important;
+  border-radius: var(--astrbot-radius-navigation) !important;
+  color: rgba(var(--v-theme-on-surface), 0.76);
+}
+
+.dashboard-nav-item:hover {
+  background: rgba(var(--v-theme-on-surface), 0.05);
+  color: rgb(var(--v-theme-on-surface));
+}
+
+.dashboard-nav-item.v-list-item--active {
+  background: rgba(var(--v-theme-primary), 0.08);
+  color: rgb(var(--v-theme-primary));
+}
+
+.dashboard-nav-item .v-list-item__prepend {
+  min-width: 0;
+  width: 20px;
+  margin-inline-end: 12px;
+}
+
+.dashboard-nav-item .v-list-item__spacer {
+  width: 0;
+}
+
+.dashboard-nav-item .v-list-item-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.sidebar-footer-version {
   padding: 0 10px 12px;
   color: rgba(var(--v-theme-on-surface), 0.46);
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
+}
+
+// Gap between the footer button icon and its label (rail mode re-centers the
+// icon via the ported host styles, which reset this margin).
+.sidebar-footer-btn .v-icon {
+  margin-inline-end: 8px;
 }
 
 // ---------------------------------------------------------------------------

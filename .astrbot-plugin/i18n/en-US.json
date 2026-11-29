@@ -143,7 +143,13 @@
       "settings.languageHint": "Only affects plugin log output.",
       "settings.primaryColor": "Primary color",
       "settings.secondaryColor": "Secondary color",
-      "settings.colorHint": "Use the #RRGGBB format."
+      "settings.colorHint": "Use the #RRGGBB format.",
+      "status.metrics.robotsNote": "Robots with configured credentials",
+      "status.metrics.panelScenesNote": "Enabled command panel scenes",
+      "status.metrics.panelItemsNote": "Total commands to write into panels",
+      "status.metrics.menuItemsNote": "Total C2C custom menu items",
+      "status.sync.subtitle": "Write the config to QQ Official bots with live progress.",
+      "status.robots.subtitle": "Panel and menu sync state per robot."
     }
   }
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {
-  mdiConsoleLine,
   mdiCogOutline,
+  mdiConsoleLine,
   mdiFormatListBulleted,
   mdiMenu,
   mdiRobotOutline,
@@ -9,6 +9,7 @@ import {
 } from '@mdi/js'
 import NavItem from './NavItem.vue'
 import { PLUGIN_VERSION } from '../../version'
+import { useBridge } from '../../composables/useBridge'
 
 defineProps<{
   /** Collapse into a rail icon bar. */
@@ -21,6 +22,11 @@ defineProps<{
 
 defineEmits<{ toggle: [] }>()
 
+const { t } = useBridge()
+
+// Class names and structure mirror the host's VerticalSidebar.vue so the
+// ported sidebar styles (scss/layout/_sidebar.scss + _app.scss) apply
+// identically, including rail mode.
 const mainItems = [
   {
     to: '/status',
@@ -53,26 +59,17 @@ const mainItems = [
     fallback: '日志',
   },
 ]
-
-const bottomItems = [
-  {
-    to: '/settings',
-    icon: mdiCogOutline,
-    labelKey: 'views.custom.nav.settings',
-    fallback: '设置',
-  },
-]
 </script>
 
 <template>
-  <!-- Class names follow the ported host sidebar styles
-       (scss/layout/_sidebar.scss): listitem / sidebar-container / sidebar-footer. -->
   <div class="sidebar-container">
-    <div class="qc-sidebar-brand" :class="{ 'qc-sidebar-brand--rail': rail }">
-      <div v-if="!rail" class="qc-sidebar-brand-title">{{ title }}</div>
+    <div class="dashboard-sidebar-brand" :class="{ collapsed: rail }">
+      <div v-if="!rail" class="dashboard-sidebar-brand-title">
+        <span class="dashboard-sidebar-brand-name">{{ title }}</span>
+      </div>
 
       <v-btn
-        class="qc-sidebar-brand-toggle"
+        class="dashboard-sidebar-brand-toggle"
         icon
         rounded="sm"
         variant="text"
@@ -84,21 +81,38 @@ const bottomItems = [
       </v-btn>
     </div>
 
-    <div class="flex-grow-1">
-      <div class="listitem">
-        <v-list nav density="comfortable">
-          <NavItem v-for="item in mainItems" :key="item.to" v-bind="item" :rail="rail" />
-        </v-list>
-      </div>
-    </div>
+    <v-list
+      :class="['dashboard-sidebar-list', 'listitem', 'flex-grow-1', { 'hidden-scrollbar': rail }]"
+      nav
+      density="comfortable"
+    >
+      <NavItem v-for="item in mainItems" :key="item.to" v-bind="item" :rail="rail" />
+    </v-list>
 
     <div class="sidebar-footer">
-      <div class="listitem">
-        <v-list nav density="comfortable">
-          <NavItem v-for="item in bottomItems" :key="item.to" v-bind="item" :rail="rail" />
-        </v-list>
-      </div>
-      <div v-if="!rail" class="qc-sidebar-version">{{ PLUGIN_VERSION }}</div>
+      <v-tooltip
+        :disabled="!rail"
+        location="right"
+        :open-delay="0"
+        :text="t('views.custom.nav.settings', '设置')"
+        content-class="sidebar-rail-tooltip"
+      >
+        <template #activator="{ props: tooltipProps }">
+          <v-btn
+            v-bind="tooltipProps"
+            class="sidebar-footer-btn"
+            :class="{ 'sidebar-footer-icon-btn': rail }"
+            variant="text"
+            :to="'/settings'"
+          >
+            <v-icon :icon="mdiCogOutline" size="20" />
+            <span v-if="!rail" class="sidebar-footer-label">
+              {{ t('views.custom.nav.settings', '设置') }}
+            </span>
+          </v-btn>
+        </template>
+      </v-tooltip>
+      <div v-if="!rail" class="sidebar-footer-version">{{ PLUGIN_VERSION }}</div>
     </div>
   </div>
 </template>
