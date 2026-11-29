@@ -15,7 +15,15 @@ from typing import TYPE_CHECKING, Any
 from astrbot.api import logger
 
 from .config import mask_appid
-from .constants import LOG_TAG, PANEL_MAX_ITEMS, PANEL_REMARK_MAX, SCENES
+from .constants import (
+    LOG_TAG,
+    PANEL_ITEM_DESC_MAX,
+    PANEL_ITEM_NAME_MAX,
+    PANEL_ITEM_TYPE,
+    PANEL_MAX_ITEMS,
+    PANEL_REMARK_MAX,
+    SCENES,
+)
 from .i18n import t
 from .qq_client import QQClient
 from .robot_config import get_panel_runtime_robots, load_robot_config
@@ -300,6 +308,24 @@ class PanelSyncer:
         """
         platform = getattr(client, "platform_label", "qq")
         remark = f"{self.REMARK_PREFIX} {platform}/{robot_id}"[:PANEL_REMARK_MAX]
+
+        # Every panel item must carry a type; QQ rejects the whole panel with
+        # 40030015 ("面板元素类型不合法") when it is missing. Config stores only
+        # name/desc, so the type and the length caps are applied here, right
+        # before writing.
+        scenes = {
+            scope: [
+                {
+                    "name": str(item.get("name") or "")[:PANEL_ITEM_NAME_MAX],
+                    "type": PANEL_ITEM_TYPE,
+                    "desc": str(item.get("desc") or "")[:PANEL_ITEM_DESC_MAX],
+                }
+                for item in raw_items
+                if isinstance(item, dict) and str(item.get("name") or "").strip()
+            ]
+            for scope, raw_items in scenes.items()
+            if scope in SCENES
+        }
 
         active_scenes = [scope for scope in SCENES if scenes.get(scope)]
         all_existing, failed_scopes = await self.list_all_panels(client)
