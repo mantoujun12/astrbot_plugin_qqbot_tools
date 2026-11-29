@@ -146,7 +146,12 @@
 .qc-config-item {
   padding: 16px;
   border: 1px solid var(--qc-border);
-  border-radius: var(--astrbot-radius-control);
+  border-radius: var(--astrbot-radius-menu);
+}
+
+// Robot selector rows in the editor list share the navigation radius.
+.qc-editor-list .v-list-item {
+  border-radius: var(--astrbot-radius-navigation);
 }
 
 // ---------------------------------------------------------------------------
@@ -261,10 +266,37 @@
   white-space: nowrap;
 }
 
-// Gap between the footer button icon and its label (rail mode re-centers the
-// icon via the ported host styles, which reset this margin).
+// Align the footer settings button with the nav items above it: same inset,
+// height, radius and icon metrics as .dashboard-nav-item. The ported host
+// block styles .sidebar-footer with 16px padding and a 180px max-width
+// button; both are overridden here.
+.leftSidebar .sidebar-container .sidebar-footer {
+  padding: 2px 16px 12px;
+}
+
+.leftSidebar .sidebar-container .sidebar-footer .sidebar-footer-btn {
+  justify-content: flex-start;
+  width: 100%;
+  max-width: none;
+  min-height: 36px;
+  margin-bottom: 2px !important;
+  padding-inline-start: 10px;
+  border-radius: var(--astrbot-radius-navigation) !important;
+  color: rgba(var(--v-theme-on-surface), 0.76);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.leftSidebar .sidebar-container .sidebar-footer .sidebar-footer-btn:hover {
+  background: rgba(var(--v-theme-on-surface), 0.05);
+  color: rgb(var(--v-theme-on-surface));
+}
+
 .sidebar-footer-btn .v-icon {
-  margin-inline-end: 8px;
+  width: 20px;
+  margin-inline-end: 12px;
 }
 
 // ---------------------------------------------------------------------------

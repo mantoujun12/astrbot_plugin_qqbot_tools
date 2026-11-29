@@ -2,8 +2,9 @@
 import { computed } from 'vue'
 import { isHexColor } from '../../theme'
 
-// Compact color control for config-form rows: swatch + text field. The row's
-// property-info column carries the label, so the field itself stays
+// Color control for config-form rows built on Vuetify's v-color-picker: a
+// swatch button opens the picker in a menu, with a hex text field beside it.
+// The row's property-info column carries the label, so the field itself stays
 // label-less and hint-less.
 const props = defineProps<{
   modelValue: string
@@ -13,19 +14,39 @@ const props = defineProps<{
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 
-const error = computed(() => Boolean(props.modelValue) && !isHexColor(props.modelValue))
+const valid = computed(() => isHexColor(props.modelValue))
+const error = computed(() => Boolean(props.modelValue) && !valid.value)
+
+function normalize(value: unknown): string {
+  // v-color-picker with format="hex" emits #RRGGBB (or #RRGGBBAA with alpha);
+  // strip any alpha channel so only #RRGGBB is persisted.
+  const text = String(value ?? '').trim()
+  return text.length > 7 ? text.slice(0, 7) : text
+}
 </script>
 
 <template>
   <div class="qc-color-control">
-    <input
-      class="qc-color-swatch"
-      type="color"
-      :value="isHexColor(modelValue) ? modelValue : '#3c96ca'"
-      :disabled="disabled"
-      :aria-label="label"
-      @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
-    />
+    <v-menu :close-on-content-click="false" location="bottom start">
+      <template #activator="{ props: menuProps }">
+        <button
+          v-bind="menuProps"
+          class="qc-color-swatch"
+          :class="{ 'qc-color-swatch--invalid': error }"
+          :style="valid ? { background: modelValue } : undefined"
+          :disabled="disabled"
+          :aria-label="label"
+          type="button"
+        />
+      </template>
+      <v-color-picker
+        :model-value="valid ? modelValue : undefined"
+        format="hex"
+        :modes="['hex']"
+        hide-eye-dropper
+        @update:model-value="emit('update:modelValue', normalize($event))"
+      />
+    </v-menu>
     <v-text-field
       :model-value="modelValue"
       :aria-label="label"
@@ -54,6 +75,10 @@ const error = computed(() => Boolean(props.modelValue) && !isHexColor(props.mode
   border-radius: var(--astrbot-radius-control);
   background: transparent;
   cursor: pointer;
+}
+
+.qc-color-swatch--invalid {
+  border-color: rgb(var(--v-theme-error));
 }
 
 .qc-color-swatch:disabled {

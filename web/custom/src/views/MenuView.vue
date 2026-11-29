@@ -62,9 +62,6 @@ async function onSave(): Promise<void> {
       <div class="dashboard-header">
         <div class="dashboard-header-main">
           <h1 class="dashboard-title">{{ t('views.custom.menu.title', '自定义菜单') }}</h1>
-          <div class="dashboard-subtitle">
-            {{ t('views.custom.menu.subtitle', '按机器人配置 QQ 私聊自定义菜单，支持发送消息、链接、开关与子菜单。') }}
-          </div>
         </div>
         <div class="dashboard-header-actions">
           <v-btn color="primary" variant="flat" :loading="saving" :disabled="!canSave" @click="onSave">

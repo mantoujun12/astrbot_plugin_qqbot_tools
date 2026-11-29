@@ -78,9 +78,6 @@ async function onSave(): Promise<void> {
       <div class="dashboard-header">
         <div class="dashboard-header-main">
           <h1 class="dashboard-title">{{ t('views.custom.settings.title', '设置') }}</h1>
-          <div class="dashboard-subtitle">
-            {{ t('views.custom.settings.subtitle', '插件日志语言与视图外观。') }}
-          </div>
         </div>
         <div class="dashboard-header-actions">
           <v-btn color="primary" variant="flat" :loading="saving" :disabled="!hasBackend || loading" @click="onSave">

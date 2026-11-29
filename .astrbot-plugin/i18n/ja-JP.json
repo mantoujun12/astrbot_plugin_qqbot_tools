@@ -51,7 +51,6 @@
       "common.enabled": "有効",
       "common.disabled": "無効",
       "status.title": "状態概要",
-      "status.subtitle": "ロボット設定と同期状態を確認し、手動で同期を実行します。",
       "status.cards.robots": "ロボット",
       "status.cards.panelScenes": "パネルシーン",
       "status.cards.panelItems": "コマンド項目",
@@ -80,7 +79,6 @@
       "status.robot.menuPending": "未同期",
       "status.robot.menuDisabled": "無効",
       "robots.title": "ロボット",
-      "robots.subtitle": "QQ 公式ロボットの認証情報（AppID + ClientSecret）を管理します。コマンドパネルとカスタムメニューはここで定義したロボットを共有します。",
       "robots.add": "ロボットを追加",
       "robots.empty.title": "ロボットがまだありません",
       "robots.empty.desc": "「ロボットを追加」をクリックし、QQ オープンプラットフォームのロボット管理画面（開発設定）の AppID と ClientSecret を入力してください。",
@@ -95,7 +93,6 @@
       "robots.deleteConfirm.title": "ロボットを削除",
       "robots.deleteConfirm.text": "ロボット「{name}」を削除しますか？コマンドパネルとカスタムメニューの設定も削除されます。オンラインに書き込み済みの内容は削除されません。",
       "panel.title": "コマンドパネル",
-      "panel.subtitle": "QQ コマンドパネルに表示するコマンド項目をロボット・シーンごとに設定します。",
       "panel.selectRobot": "ロボットを選択",
       "panel.noRobots": "ロボットがまだありません。先に「ロボット」ページで追加してください。",
       "panel.scene.c2c": "ダイレクトチャット",
@@ -110,7 +107,6 @@
       "panel.item.add": "コマンドを追加",
       "panel.emptyItems": "このシーンにはまだコマンド項目がありません。",
       "menu.title": "カスタムメニュー",
-      "menu.subtitle": "QQ C2C カスタムメニューをロボットごとに設定します。メッセージ送信、リンク、スイッチ、サブメニューに対応しています。",
       "menu.selectRobot": "ロボットを選択",
       "menu.noRobots": "ロボットがまだありません。先に「ロボット」ページで追加してください。",
       "menu.enable": "C2C カスタムメニューを有効化",
@@ -131,14 +127,12 @@
       "menu.item.switchDefault": "デフォルトでオン",
       "menu.item.parent": "所属サブメニュー",
       "logs.title": "ログ",
-      "logs.subtitle": "プラグインの実行ログをリアルタイム表示します。",
       "logs.clear": "表示をクリア",
       "logs.follow": "自動スクロール",
       "logs.empty": "ログはまだありません。",
       "logs.gap": "バッファから {count} 件のログが欠落しました。",
       "logs.disconnected": "ログストリームが切断されました。",
       "settings.title": "設定",
-      "settings.subtitle": "プラグインログの言語とビューの外観。",
       "settings.language": "ログ言語",
       "settings.languageHint": "プラグインログの出力言語のみに影響します。",
       "settings.primaryColor": "プライマリカラー",
@@ -147,9 +141,7 @@
       "status.metrics.robotsNote": "認証情報を設定済みのロボット",
       "status.metrics.panelScenesNote": "有効なコマンドパネルシーン",
       "status.metrics.panelItemsNote": "パネルに書き込むコマンド総数",
-      "status.metrics.menuItemsNote": "C2C カスタムメニュー項目の総数",
-      "status.sync.subtitle": "設定を QQ 公式ロボットに書き込み、進捗をリアルタイム表示します。",
-      "status.robots.subtitle": "ロボットごとのパネルとメニューの同期状況。"
+      "status.metrics.menuItemsNote": "C2C カスタムメニュー項目の総数"
     }
   }
 }

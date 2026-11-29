@@ -51,7 +51,6 @@
       "common.enabled": "Включено",
       "common.disabled": "Отключено",
       "status.title": "Обзор",
-      "status.subtitle": "Состояние конфигурации роботов и синхронизации, ручной запуск синхронизации.",
       "status.cards.robots": "Роботы",
       "status.cards.panelScenes": "Сцены панелей",
       "status.cards.panelItems": "Команды",
@@ -80,7 +79,6 @@
       "status.robot.menuPending": "Ожидает",
       "status.robot.menuDisabled": "Отключено",
       "robots.title": "Роботы",
-      "robots.subtitle": "Управление учётными данными QQ-ботов (AppID + ClientSecret); командная панель и меню используют роботов, определённых здесь.",
       "robots.add": "Добавить робота",
       "robots.empty.title": "Роботов пока нет",
       "robots.empty.desc": "Нажмите «Добавить робота» и введите AppID и ClientSecret из консоли QQ Open Platform (настройки разработки).",
@@ -95,7 +93,6 @@
       "robots.deleteConfirm.title": "Удалить робота",
       "robots.deleteConfirm.text": "Удалить робота «{name}»? Конфигурация его командной панели и меню будет удалена; уже записанное на сервере содержимое не очищается.",
       "panel.title": "Командная панель",
-      "panel.subtitle": "Настройка команд, отображаемых в командной панели QQ, по роботам и сценам.",
       "panel.selectRobot": "Выберите робота",
       "panel.noRobots": "Роботов пока нет; сначала добавьте их на странице «Роботы».",
       "panel.scene.c2c": "Личный чат",
@@ -110,7 +107,6 @@
       "panel.item.add": "Добавить команду",
       "panel.emptyItems": "В этой сцене пока нет команд.",
       "menu.title": "Пользовательское меню",
-      "menu.subtitle": "Настройка C2C-меню QQ по роботам: отправка сообщения, ссылка, переключатель и подменю.",
       "menu.selectRobot": "Выберите робота",
       "menu.noRobots": "Роботов пока нет; сначала добавьте их на странице «Роботы».",
       "menu.enable": "Включить C2C-меню",
@@ -131,14 +127,12 @@
       "menu.item.switchDefault": "Включён по умолчанию",
       "menu.item.parent": "Родительское подменю",
       "logs.title": "Логи",
-      "logs.subtitle": "Журнал работы плагина в реальном времени.",
       "logs.clear": "Очистить",
       "logs.follow": "Автопрокрутка",
       "logs.empty": "Логов пока нет.",
       "logs.gap": "{count} записей лога были вытеснены из буфера.",
       "logs.disconnected": "Поток логов отключён.",
       "settings.title": "Настройки",
-      "settings.subtitle": "Язык логов плагина и внешний вид представления.",
       "settings.language": "Язык логов",
       "settings.languageHint": "Влияет только на язык логов плагина.",
       "settings.primaryColor": "Основной цвет",
@@ -147,9 +141,7 @@
       "status.metrics.robotsNote": "Роботы с настроенными учётными данными",
       "status.metrics.panelScenesNote": "Включённые сцены командной панели",
       "status.metrics.panelItemsNote": "Всего команд для записи в панели",
-      "status.metrics.menuItemsNote": "Всего пунктов C2C-меню",
-      "status.sync.subtitle": "Запись конфигурации в QQ-ботов с живым прогрессом.",
-      "status.robots.subtitle": "Состояние синхронизации панелей и меню по роботам."
+      "status.metrics.menuItemsNote": "Всего пунктов C2C-меню"
     }
   }
 }

@@ -113,9 +113,6 @@ const platformOptions = [
       <div class="dashboard-header">
         <div class="dashboard-header-main">
           <h1 class="dashboard-title">{{ t('views.custom.robots.title', '机器人') }}</h1>
-          <div class="dashboard-subtitle">
-            {{ t('views.custom.robots.subtitle', '维护 QQ 官方机器人凭证（AppID + ClientSecret），指令面板与自定义菜单共用这里的机器人。') }}
-          </div>
         </div>
         <div class="dashboard-header-actions">
           <v-btn color="primary" :prepend-icon="mdiPlus" variant="tonal" :disabled="!config" @click="addRobot">

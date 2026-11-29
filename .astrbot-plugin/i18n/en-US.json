@@ -51,7 +51,6 @@
       "common.enabled": "Enabled",
       "common.disabled": "Disabled",
       "status.title": "Overview",
-      "status.subtitle": "Inspect robot configuration and sync state, and trigger syncs manually.",
       "status.cards.robots": "Robots",
       "status.cards.panelScenes": "Panel scenes",
       "status.cards.panelItems": "Commands",
@@ -80,7 +79,6 @@
       "status.robot.menuPending": "Pending",
       "status.robot.menuDisabled": "Disabled",
       "robots.title": "Robots",
-      "robots.subtitle": "Manage QQ Official bot credentials (AppID + ClientSecret); the command panel and the custom menu share the robots defined here.",
       "robots.add": "Add robot",
       "robots.empty.title": "No robots yet",
       "robots.empty.desc": "Click \"Add robot\" and fill in the AppID and ClientSecret from the QQ Open Platform bot console (Development Settings).",
@@ -95,7 +93,6 @@
       "robots.deleteConfirm.title": "Delete robot",
       "robots.deleteConfirm.text": "Delete robot \"{name}\"? Its command panel and custom menu configuration will be removed; content already written online is not cleaned up.",
       "panel.title": "Command Panel",
-      "panel.subtitle": "Configure the command entries shown in the QQ command panel per robot and per scene.",
       "panel.selectRobot": "Select robot",
       "panel.noRobots": "No robots yet; add one on the Robots page first.",
       "panel.scene.c2c": "Direct chat",
@@ -110,7 +107,6 @@
       "panel.item.add": "Add command",
       "panel.emptyItems": "No command entries in this scene yet.",
       "menu.title": "Custom Menu",
-      "menu.subtitle": "Configure the QQ C2C custom menu per robot: send message, link, switch and sub-menus.",
       "menu.selectRobot": "Select robot",
       "menu.noRobots": "No robots yet; add one on the Robots page first.",
       "menu.enable": "Enable the C2C custom menu",
@@ -131,14 +127,12 @@
       "menu.item.switchDefault": "On by default",
       "menu.item.parent": "Parent sub-menu",
       "logs.title": "Logs",
-      "logs.subtitle": "Plugin runtime logs, refreshed live.",
       "logs.clear": "Clear view",
       "logs.follow": "Auto scroll",
       "logs.empty": "No logs yet.",
       "logs.gap": "{count} log entries were dropped from the buffer.",
       "logs.disconnected": "The log stream disconnected.",
       "settings.title": "Settings",
-      "settings.subtitle": "Plugin log language and view appearance.",
       "settings.language": "Log language",
       "settings.languageHint": "Only affects plugin log output.",
       "settings.primaryColor": "Primary color",
@@ -147,9 +141,7 @@
       "status.metrics.robotsNote": "Robots with configured credentials",
       "status.metrics.panelScenesNote": "Enabled command panel scenes",
       "status.metrics.panelItemsNote": "Total commands to write into panels",
-      "status.metrics.menuItemsNote": "Total C2C custom menu items",
-      "status.sync.subtitle": "Write the config to QQ Official bots with live progress.",
-      "status.robots.subtitle": "Panel and menu sync state per robot."
+      "status.metrics.menuItemsNote": "Total C2C custom menu items"
     }
   }
 }

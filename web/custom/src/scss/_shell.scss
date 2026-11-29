@@ -23,7 +23,8 @@
   max-width: 1560px;
   margin: 0 auto;
   color: var(--dashboard-text);
-  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  // The host pins an SF Pro stack here; this view inherits the global Outfit
+  // stack instead so the font applies everywhere.
 }
 
 .dashboard-header {

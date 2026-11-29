@@ -151,9 +151,6 @@ function menuStateColor(menu: { enabled: boolean; synced: boolean }): string {
       <header class="overview-header">
         <div class="overview-header-main">
           <h1 class="overview-greeting">{{ t('views.custom.status.title', '状态概览') }}</h1>
-          <div class="overview-subtitle">
-            {{ t('views.custom.status.subtitle', '查看机器人配置与同步状态，并手动触发同步。') }}
-          </div>
         </div>
         <v-btn
           class="overview-status"
@@ -196,7 +193,6 @@ function menuStateColor(menu: { enabled: boolean; synced: boolean }): string {
             <div class="panel-icon"><v-icon :icon="mdiSync" size="22" /></div>
             <div class="panel-heading">
               <h2>{{ t('views.custom.status.sync.title', '同步') }}</h2>
-              <p>{{ t('views.custom.status.sync.subtitle', '将配置写入 QQ 官方机器人，进度实时显示。') }}</p>
             </div>
           </div>
           <div class="d-flex flex-wrap align-center ga-3 mb-4">
@@ -228,7 +224,6 @@ function menuStateColor(menu: { enabled: boolean; synced: boolean }): string {
             <div class="panel-icon"><v-icon :icon="mdiRobotOutline" size="22" /></div>
             <div class="panel-heading">
               <h2>{{ t('views.custom.status.robots.title', '机器人状态') }}</h2>
-              <p>{{ t('views.custom.status.robots.subtitle', '各机器人指令面板与自定义菜单的同步情况。') }}</p>
             </div>
           </div>
 
@@ -301,13 +296,6 @@ function menuStateColor(menu: { enabled: boolean; synced: boolean }): string {
   overflow-wrap: anywhere;
 }
 
-.overview-subtitle {
-  margin-top: 4px;
-  max-width: 860px;
-  color: rgba(var(--v-theme-on-surface), 0.68);
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
 
 .overview-status {
   flex-shrink: 0;

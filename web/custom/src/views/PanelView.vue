@@ -85,9 +85,6 @@ async function onSave(): Promise<void> {
       <div class="dashboard-header">
         <div class="dashboard-header-main">
           <h1 class="dashboard-title">{{ t('views.custom.panel.title', '指令面板') }}</h1>
-          <div class="dashboard-subtitle">
-            {{ t('views.custom.panel.subtitle', '按机器人、按场景配置要展示在 QQ 指令面板的指令条目。') }}
-          </div>
         </div>
         <div class="dashboard-header-actions">
           <v-btn color="primary" variant="flat" :loading="saving" :disabled="!canSave" @click="onSave">

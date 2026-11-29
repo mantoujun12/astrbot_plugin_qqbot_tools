@@ -126,9 +126,6 @@ const connectionText = computed(() => {
       <div class="dashboard-header">
         <div class="dashboard-header-main">
           <h1 class="dashboard-title">{{ t('views.custom.logs.title', '日志') }}</h1>
-          <div class="dashboard-subtitle">
-            {{ t('views.custom.logs.subtitle', '插件运行日志，实时刷新。') }}
-          </div>
         </div>
       </div>
 

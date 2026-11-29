@@ -51,7 +51,6 @@
       "common.enabled": "已启用",
       "common.disabled": "已停用",
       "status.title": "状态概览",
-      "status.subtitle": "查看机器人配置与同步状态，并手动触发同步。",
       "status.cards.robots": "机器人",
       "status.cards.panelScenes": "面板场景",
       "status.cards.panelItems": "指令条目",
@@ -80,7 +79,6 @@
       "status.robot.menuPending": "待同步",
       "status.robot.menuDisabled": "未启用",
       "robots.title": "机器人",
-      "robots.subtitle": "维护 QQ 官方机器人凭证（AppID + ClientSecret），指令面板与自定义菜单共用这里的机器人。",
       "robots.add": "添加机器人",
       "robots.empty.title": "还没有机器人",
       "robots.empty.desc": "点击「添加机器人」，填写 QQ 开放平台机器人后台「开发设置」中的 AppID 与 ClientSecret。",
@@ -95,7 +93,6 @@
       "robots.deleteConfirm.title": "删除机器人",
       "robots.deleteConfirm.text": "确定删除机器人「{name}」吗？其指令面板与自定义菜单配置会一并删除，线上已写入的内容不会被清理。",
       "panel.title": "指令面板",
-      "panel.subtitle": "按机器人、按场景配置要展示在 QQ 指令面板的指令条目。",
       "panel.selectRobot": "选择机器人",
       "panel.noRobots": "还没有机器人，请先到「机器人」页添加。",
       "panel.scene.c2c": "单聊",
@@ -110,7 +107,6 @@
       "panel.item.add": "添加指令",
       "panel.emptyItems": "该场景还没有指令条目。",
       "menu.title": "自定义菜单",
-      "menu.subtitle": "按机器人配置 QQ 私聊自定义菜单，支持发送消息、链接、开关与子菜单。",
       "menu.selectRobot": "选择机器人",
       "menu.noRobots": "还没有机器人，请先到「机器人」页添加。",
       "menu.enable": "启用私聊自定义菜单",
@@ -131,14 +127,12 @@
       "menu.item.switchDefault": "默认打开",
       "menu.item.parent": "所属子菜单",
       "logs.title": "日志",
-      "logs.subtitle": "插件运行日志，实时刷新。",
       "logs.clear": "清空显示",
       "logs.follow": "自动滚动",
       "logs.empty": "暂无日志。",
       "logs.gap": "有 {count} 条日志因缓冲淘汰而缺失。",
       "logs.disconnected": "日志流已断开。",
       "settings.title": "设置",
-      "settings.subtitle": "插件日志语言与视图外观。",
       "settings.language": "日志语言",
       "settings.languageHint": "仅影响插件日志输出语言。",
       "settings.primaryColor": "主色",
@@ -147,9 +141,7 @@
       "status.metrics.robotsNote": "已配置凭证的机器人",
       "status.metrics.panelScenesNote": "已启用的指令面板场景",
       "status.metrics.panelItemsNote": "将写入面板的指令总数",
-      "status.metrics.menuItemsNote": "私聊自定义菜单项总数",
-      "status.sync.subtitle": "将配置写入 QQ 官方机器人，进度实时显示。",
-      "status.robots.subtitle": "各机器人指令面板与自定义菜单的同步情况。"
+      "status.metrics.menuItemsNote": "私聊自定义菜单项总数"
     }
   }
 }

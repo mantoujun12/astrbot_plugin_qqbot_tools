@@ -24,7 +24,11 @@ $code-text-color: #111827 !default;
 }
 
 // Host font stack, verbatim from the AstrBot Dashboard _variables.scss.
-$body-font-family: 'Outfit', 'Noto Sans', $cjk-sans-fallback, sans-serif !default;
+// The CJK fallback list is written out literally: referencing
+// $cjk-sans-fallback here would nest a comma list inside the settings
+// `with ()` configuration and compile to invalid parenthesized CSS.
+$body-font-family: 'Outfit', 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB',
+  'Noto Sans CJK SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif !default;
 $heading-font-family: $body-font-family !default;
 $btn-font-weight: 400 !default;
 $btn-letter-spacing: 0 !default;
