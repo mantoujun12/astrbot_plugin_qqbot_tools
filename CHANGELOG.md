@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.0.1] - 2026-11-30
+
 ### 修复
 
 - 日志页改为显式记录插件自身日志，移除对 Python 内置 `logging` 与 Loguru 的采集器依赖，不再安装宿主日志 handler 或 sink。
@@ -30,5 +32,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 插件视图由 `pages/` 迁移到 `views/` 并在 `metadata.yaml` 的 `views` 中声明，i18n 键由 `pages.*` 迁移到 `views.*`。
 - 机器人凭证、生效场景与展示内容全部移至插件视图配置，`_conf_schema.json` 只保留日志语言与视图主题色，不再提供旧版兼容性配置。
 
-[Unreleased]: https://github.com/mantoujun12/astrbot_plugin_qqbot_tools/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/mantoujun12/astrbot_plugin_qqbot_tools/compare/v1.0.1...HEAD
+[v1.0.1]: https://github.com/mantoujun12/astrbot_plugin_qqbot_tools/releases/tag/v1.0.1
 [v1.0.0]: https://github.com/mantoujun12/astrbot_plugin_qqbot_tools/releases/tag/v1.0.0
