@@ -1,0 +1,116 @@
+name: 🐛 Bug 反馈
+description: 报告使用 QQ 机器人工具集时遇到的 Bug 或异常行为
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提交 Bug 反馈！在提交前，请先：
+        - 查阅 [README](https://github.com/mantoujun12/astrbot_plugin_qqbot_tools#readme) 的使用说明
+        - 在 [Issue 列表](https://github.com/mantoujun12/astrbot_plugin_qqbot_tools/issues) 中搜索相似问题
+
+  - type: checkboxes
+    id: prerequisites
+    attributes:
+      label: 前置确认
+      description: 请确认以下条件全部满足后再提交
+      options:
+        - label: 我已查阅 README 的使用说明
+          required: true
+        - label: 我已搜索现有 Issues，未找到相似问题
+          required: true
+        - label: 这是 Bug 反馈，而非功能请求或使用提问
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug 描述
+      description: 清晰简洁地描述遇到的问题现象
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 详细描述复现此问题的操作步骤，包括涉及的机器人配置和插件页面
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+      description: 描述你期望发生的正常行为
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 受影响的环节
+      description: Bug 出现在插件的哪些环节（可多选）
+      multiple: true
+      options:
+        - 插件加载 / 初始化
+        - 机器人配置 / 凭证保存
+        - 指令面板配置 / 同步
+        - 自定义菜单配置 / 同步
+        - 插件视图 / 日志 / 实时推送
+        - 状态概览 / 设置
+        - 与具体环节无关
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scene
+    attributes:
+      label: 涉及的面板场景
+      description: 如果与指令面板相关，请选择涉及的场景（可多选）
+      multiple: true
+      options:
+        - c2c（单聊）
+        - group（群聊）
+        - channel（文字子频道）
+        - dm（频道私信）
+        - 不涉及指令面板场景
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 错误输出
+      description: 粘贴 AstrBot 控制台或插件日志页中带 [qqbot-tools] 前缀的相关输出。请先脱敏，不要粘贴 ClientSecret、完整 AppID 或访问令牌。
+      render: text
+      placeholder: |
+        [2026-11-30 10:00:00] [qqbot-tools] 同步失败：...
+        ...
+    validations:
+      required: false
+
+  - type: input
+    id: plugin_version
+    attributes:
+      label: 插件版本
+      description: 可从 AstrBot 插件信息或插件视图的状态概览查看
+    validations:
+      required: true
+
+  - type: input
+    id: astrbot_version
+    attributes:
+      label: AstrBot 版本
+      description: 你的 AstrBot 主程序版本（本插件要求 v4.30.0 或更高版本）
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: 补充信息
+      description: 其他有助于定位问题的信息（截图、截图中文字版、参考链接等）
+    validations:
+      required: false

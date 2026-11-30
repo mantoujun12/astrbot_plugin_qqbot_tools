@@ -1,0 +1,121 @@
+name: Auto Release
+
+# 发布入口：
+# - push 到 master 且改动了 metadata.yaml：版本号变了就自动发布
+# - workflow_dispatch：手动补发 / 重试（push 事件没触发，或上次发布中途失败时用）
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - metadata.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 串行化发布：两次推送同时到达时不重复打 tag / 建 release，也不取消正在进行的发布
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create Release on Version Change
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          # generate_release_notes 需要完整历史才能找到上一个 tag
+          fetch-depth: 0
+
+      - name: Validate version metadata
+        id: version_check
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # metadata.yaml 是唯一版本源：core/constants.py 与 web/custom/package.json
+          # 的版本都必须跟它一致，否则打出来的 tag 会和插件实际报告的版本对不上。
+          VERSION=$(grep -E '^version:' metadata.yaml | awk '{print $2}' | tr -d '"' | tr -d "'")
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::metadata.yaml version '${VERSION}' is not a valid vX.Y.Z version" >&2
+            exit 1
+          fi
+
+          # 版本一致性校验收敛到 scripts/bump_version.py，避免 workflow 里重复维护
+          # 三个文件的解析规则。
+          python3 scripts/bump_version.py --check
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "::notice::Version metadata is consistent: $VERSION"
+
+      - name: Check whether this version is already released
+        id: release_check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.version_check.outputs.tag }}"
+
+          # 用「tag 和 release 是否都已存在」判断，而不是比较 metadata.yaml 的前后改动：
+          # 这样发布是幂等的 —— 重跑一次不会重复发布，上次中途失败留下的半成品也能补上，
+          # 手动 workflow_dispatch 也不需要依赖 push 事件的历史
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1 \
+            && gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$TAG" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Tag $TAG and its release already exist, skipping."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Detected version $TAG to publish."
+          fi
+
+      - name: Build plugin zip package
+        id: build_package
+        if: steps.release_check.outputs.skip == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # 打包收敛到 scripts/package_plugin.py，只收录 AstrBot 会读取的文件
+          # （metadata.yaml / main.py / core / views / .astrbot-plugin 等），
+          # 避免把 web/、.github/、pyproject.toml 等无关内容带进发布包
+          ZIP_FILE=$(python3 scripts/package_plugin.py)
+
+          echo "zip_path=${ZIP_FILE}" >> "$GITHUB_OUTPUT"
+          echo "::notice::Created plugin package: ${ZIP_FILE}"
+
+      - name: Push version tag
+        if: steps.release_check.outputs.skip == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.version_check.outputs.tag }}"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            # tag 已存在（例如上次发布只完成了打 tag）：保留它，只补 release
+            echo "Tag $TAG already exists on remote, keeping it."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$TAG" -m "Release $TAG"
+            # actions/checkout 配置的凭据可直接用于推送 tag。
+            git push origin "$TAG"
+            echo "Pushed tag $TAG to origin."
+          fi
+
+      - name: Create GitHub Release
+        if: steps.release_check.outputs.skip == 'false'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.version_check.outputs.tag }}
+          name: ${{ steps.version_check.outputs.version }}
+          generate_release_notes: true
+          # 资源没匹配上时直接失败，免得发出一个没有附件的 release
+          fail_on_unmatched_files: true
+          files: |
+            ${{ steps.build_package.outputs.zip_path }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
