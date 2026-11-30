@@ -25,6 +25,7 @@ from .constants import (
     SCENES,
 )
 from .i18n import t
+from .log_stream import log_message
 from .qq_client import QQClient
 from .robot_config import get_panel_runtime_robots, load_robot_config
 from .state import PanelStateStore
@@ -108,19 +109,23 @@ class PanelSyncer:
         """
         try:
             await client.delete_panel(str(panel_id))
-            logger.info(
+            log_message(
+                logger,
+                "info",
                 f"{LOG_TAG} "
                 + t(
                     "log.panel_action_scope",
                     action=t(log_prefix),
                     scope=scope,
                     panel_id=panel_id,
-                )
+                ),
             )
             return True
         except Exception as exc:
-            logger.warning(
-                f"{LOG_TAG} {t('log.panel_action_failed', action=t(log_prefix), exc=exc)}"
+            log_message(
+                logger,
+                "warning",
+                f"{LOG_TAG} {t('log.panel_action_failed', action=t(log_prefix), exc=exc)}",
             )
             return False
 
@@ -161,7 +166,9 @@ class PanelSyncer:
         try:
             await on_progress(message)
         except Exception as exc:
-            logger.warning(f"{LOG_TAG} {t('log.progress_callback_failed', exc=exc)}")
+            log_message(
+                logger, "warning", f"{LOG_TAG} {t('log.progress_callback_failed', exc=exc)}"
+            )
 
     @staticmethod
     async def _emit_event(
@@ -174,7 +181,7 @@ class PanelSyncer:
         try:
             await on_event(event)
         except Exception as exc:
-            logger.warning(f"{LOG_TAG} {t('log.event_callback_failed', exc=exc)}")
+            log_message(logger, "warning", f"{LOG_TAG} {t('log.event_callback_failed', exc=exc)}")
 
     def build_runtime_robots(
         self,
@@ -229,8 +236,10 @@ class PanelSyncer:
                 panels = await client.list_panels(scope)
                 all_panels.extend(panels)
             except Exception as exc:
-                logger.warning(
-                    f"{LOG_TAG} {t('log.list_scope_panels_failed', scope=scope, exc=exc)}"
+                log_message(
+                    logger,
+                    "warning",
+                    f"{LOG_TAG} {t('log.list_scope_panels_failed', scope=scope, exc=exc)}",
                 )
                 failed_scopes.add(scope)
         return all_panels, failed_scopes
@@ -272,7 +281,11 @@ class PanelSyncer:
             panel_id = existing_panel.get("panel_id")
             if panel_id:
                 await client.update_panel(str(panel_id), items, remark)
-                logger.info(f"{LOG_TAG} {t('log.update_panel', scope=scope, panel_id=panel_id)}")
+                log_message(
+                    logger,
+                    "info",
+                    f"{LOG_TAG} {t('log.update_panel', scope=scope, panel_id=panel_id)}",
+                )
                 return str(panel_id), total_panels, None
 
         # QQ limit: at most PANEL_MAX_ITEMS panels per robot. Updating an
@@ -285,11 +298,13 @@ class PanelSyncer:
                 total=total_panels,
                 limit=PANEL_MAX_ITEMS,
             )
-            logger.error(f"{LOG_TAG} {reason}")
+            log_message(logger, "error", f"{LOG_TAG} {reason}")
             return None, total_panels, reason
 
         panel_id = await client.create_panel(scope=scope, items=items, remark=remark)
-        logger.info(f"{LOG_TAG} {t('log.create_panel', scope=scope, panel_id=panel_id)}")
+        log_message(
+            logger, "info", f"{LOG_TAG} {t('log.create_panel', scope=scope, panel_id=panel_id)}"
+        )
         return panel_id, total_panels + 1, None
 
     async def sync_for_robot(
@@ -367,9 +382,11 @@ class PanelSyncer:
                 )
                 return scope, saved_id, reason
             except Exception as exc:
-                logger.error(
+                log_message(
+                    logger,
+                    "error",
                     f"{LOG_TAG} "
-                    + t("log.sync_scope_failed", scope=scope, robot_id=robot_id, exc=exc)
+                    + t("log.sync_scope_failed", scope=scope, robot_id=robot_id, exc=exc),
                 )
                 return scope, None, str(exc)
 
@@ -403,9 +420,11 @@ class PanelSyncer:
                 elif saved_id is not None:
                     saved[scope] = saved_id
             except Exception as exc:
-                logger.error(
+                log_message(
+                    logger,
+                    "error",
                     f"{LOG_TAG} "
-                    + t("log.sync_scope_failed", scope=scope, robot_id=robot_id, exc=exc)
+                    + t("log.sync_scope_failed", scope=scope, robot_id=robot_id, exc=exc),
                 )
                 failures[scope] = str(exc)
 
@@ -459,7 +478,7 @@ class PanelSyncer:
         """
         robots = self.build_runtime_robots(robot_config)
         if not robots:
-            logger.warning(f"{LOG_TAG} {t('log.no_robot_config')}")
+            log_message(logger, "warning", f"{LOG_TAG} {t('log.no_robot_config')}")
             await self._emit_progress(on_progress, t("progress.sync_no_platform"))
             return {}
 
@@ -536,7 +555,9 @@ class PanelSyncer:
                     },
                 )
             except Exception as exc:
-                logger.error(
+                log_message(
+                    logger,
+                    "error",
                     f"{LOG_TAG} {t('log.sync_robot_failed', name=label, exc=exc)}",
                     exc_info=True,
                 )

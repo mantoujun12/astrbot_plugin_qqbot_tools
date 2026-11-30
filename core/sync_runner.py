@@ -24,6 +24,7 @@ from astrbot.api import logger
 
 from .constants import LOG_TAG
 from .i18n import t
+from .log_stream import log_message
 
 # A run receives an "emit one structured event" callback and returns the
 # orchestration result.
@@ -72,7 +73,9 @@ class SyncRunner:
         try:
             await run(self._append)
         except Exception as exc:
-            logger.error(
+            log_message(
+                logger,
+                "error",
                 f"{LOG_TAG} {t('log.sync_task_failed', exc=exc)}",
                 exc_info=True,
             )

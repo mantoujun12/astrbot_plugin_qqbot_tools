@@ -19,8 +19,6 @@
   "log.progress_callback_failed": "ошибка callback прогресса: {exc}",
   "log.event_callback_failed": "ошибка callback событий: {exc}",
   "log.stream_entry_truncated": "… (лог обрезан)",
-  "log.log_capture_unavailable": "просмотр логов недоступен, запуск продолжается: {exc}",
-  "log.log_cleanup_failed": "не удалось очистить сборщик логов: {exc}",
 
   "log.load_panel_state_failed": "не удалось загрузить состояние панелей: {exc}",
   "log.save_panel_state_failed": "не удалось сохранить состояние панелей: {exc}",

@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### 修复
+
+- 日志页改为显式记录插件自身日志，移除对 Python 内置 `logging` 与 Loguru 的采集器依赖，不再安装宿主日志 handler 或 sink。
+
 ## [v1.0.0] - 2026-11-29
 
 首次发布。本插件是 [astrbot_plugin_qq_custom_command_panel](https://github.com/mantoujun12/astrbot_plugin_qq_custom_command_panel) 与 [astrbot_plugin_qq_custom_menu](https://github.com/mantoujun12/astrbot_plugin_qq_custom_menu) 的合并重构版，仅适配 AstrBot v4.30.0 及以上版本。

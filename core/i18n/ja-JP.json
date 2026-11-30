@@ -19,8 +19,6 @@
   "log.progress_callback_failed": "進捗コールバックに失敗：{exc}",
   "log.event_callback_failed": "イベントコールバックに失敗：{exc}",
   "log.stream_entry_truncated": "…（ログは切り詰められました）",
-  "log.log_capture_unavailable": "ログビューアを有効化できないため、そのまま起動します：{exc}",
-  "log.log_cleanup_failed": "ログコレクターのクリーンアップに失敗：{exc}",
 
   "log.load_panel_state_failed": "パネル状態の読み込みに失敗：{exc}",
   "log.save_panel_state_failed": "パネル状態の保存に失敗：{exc}",

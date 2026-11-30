@@ -29,6 +29,7 @@ from .constants import (
     MENU_TOP_LEVEL_MAX,
 )
 from .i18n import t
+from .log_stream import log_message
 
 MENU_TYPES = frozenset({"switch", "send_message", "link", "menu"})
 SUB_MENU_TYPES = frozenset({"send_message", "link"})
@@ -137,8 +138,10 @@ def menu_from_entries(entries: Any) -> dict[str, list[dict[str, Any]]]:
             items.append(_to_qq_item(item))
 
     if pending_children:
-        logger.warning(
-            f"{LOG_TAG} " + t("log.unmatched_parent", parents=", ".join(sorted(pending_children)))
+        log_message(
+            logger,
+            "warning",
+            f"{LOG_TAG} " + t("log.unmatched_parent", parents=", ".join(sorted(pending_children))),
         )
     return {"items": items}
 

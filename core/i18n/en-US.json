@@ -19,8 +19,6 @@
   "log.progress_callback_failed": "progress callback failed: {exc}",
   "log.event_callback_failed": "event callback failed: {exc}",
   "log.stream_entry_truncated": "… (log truncated)",
-  "log.log_capture_unavailable": "log viewer unavailable, continuing startup: {exc}",
-  "log.log_cleanup_failed": "failed to clean up the log collector: {exc}",
 
   "log.load_panel_state_failed": "failed to load panel state: {exc}",
   "log.save_panel_state_failed": "failed to save panel state: {exc}",

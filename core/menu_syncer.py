@@ -18,6 +18,7 @@ from astrbot.api import logger
 from .config import mask_appid
 from .constants import LOG_TAG
 from .i18n import t
+from .log_stream import log_message
 from .menu import menu_from_entries
 from .qq_client import QQClient
 from .robot_config import get_menu_runtime_robots, load_robot_config
@@ -55,7 +56,9 @@ class MenuSynchronizer:
         try:
             await callback(message)
         except Exception as exc:
-            logger.warning(f"{LOG_TAG} {t('log.progress_callback_failed', exc=exc)}")
+            log_message(
+                logger, "warning", f"{LOG_TAG} {t('log.progress_callback_failed', exc=exc)}"
+            )
 
     @staticmethod
     async def _emit_event(callback: EventCallback | None, event: dict[str, Any]) -> None:
@@ -64,7 +67,7 @@ class MenuSynchronizer:
         try:
             await callback(event)
         except Exception as exc:
-            logger.warning(f"{LOG_TAG} {t('log.event_callback_failed', exc=exc)}")
+            log_message(logger, "warning", f"{LOG_TAG} {t('log.event_callback_failed', exc=exc)}")
 
     def build_runtime_robots(
         self,
@@ -92,7 +95,7 @@ class MenuSynchronizer:
         """
         robots = self.build_runtime_robots(robot_config)
         if not robots:
-            logger.warning(f"{LOG_TAG} {t('log.no_robot_config')}")
+            log_message(logger, "warning", f"{LOG_TAG} {t('log.no_robot_config')}")
             await self._emit_progress(on_progress, t("progress.sync_no_platform"))
             return {}
 
@@ -136,9 +139,11 @@ class MenuSynchronizer:
                     current = await client.get_menu()
                     remote = current.get("menu")
                     remote = remote if isinstance(remote, dict) else {"items": []}
-                    logger.info(
+                    log_message(
+                        logger,
+                        "info",
                         f"{LOG_TAG} "
-                        + t("log.menu_read_ok", name=label, digest=menu_digest(remote)[:12])
+                        + t("log.menu_read_ok", name=label, digest=menu_digest(remote)[:12]),
                     )
 
                     if remote == target:
@@ -147,7 +152,7 @@ class MenuSynchronizer:
                         action = "unchanged"
                     else:
                         if not target["items"]:
-                            logger.info(f"{LOG_TAG} {t('log.menu_cleared')}")
+                            log_message(logger, "info", f"{LOG_TAG} {t('log.menu_cleared')}")
                         await client.update_menu(target)
                         self._state.mark_synced(appid, target)
                         action = "updated"
@@ -184,7 +189,9 @@ class MenuSynchronizer:
                     },
                 )
             except Exception as exc:
-                logger.error(
+                log_message(
+                    logger,
+                    "error",
                     f"{LOG_TAG} {t('log.menu_robot_failed', name=label, exc=exc)}",
                     exc_info=True,
                 )

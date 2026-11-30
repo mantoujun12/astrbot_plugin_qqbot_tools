@@ -24,9 +24,11 @@ from .core import (
     WebApiBundle,
     get_language,
     initialize,
+    log_message,
     register_web_apis,
     resolve_plugin_data_dir,
     save_config_values,
+    set_log_buffer,
     t,
 )
 
@@ -39,18 +41,8 @@ class QQBotToolsPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig):
         super().__init__(context)
         self.config = config
-        # Install the log buffer as early as possible so the view's log page
-        # can show records from the plugin's startup phase. Star creates a
-        # dedicated logger per plugin; prefer it over the forwarding proxy so
-        # the handler lands on the plugin's own logger.
         self._log_buffer: LogBuffer | None = LogBuffer()
-        try:
-            self._log_buffer.install(getattr(self, "logger", None) or logger)
-        except Exception as exc:
-            # The log page is optional; an incompatible host logger must not
-            # prevent the plugin from starting.
-            self._close_log_buffer()
-            logger.warning(f"{LOG_TAG} {t('log.log_capture_unavailable', exc=exc)}")
+        set_log_buffer(self._log_buffer)
         # Initialize the translator early so startup logs use the target language.
         initialize(_LOCALES_DIR, get_language(dict(self.config)))
         self.data_dir = resolve_plugin_data_dir(PLUGIN_NAME)
@@ -74,11 +66,9 @@ class QQBotToolsPlugin(Star):
         """Close the log buffer; safe to call repeatedly after failed starts."""
         buffer = self._log_buffer
         self._log_buffer = None
+        set_log_buffer(None)
         if buffer is not None:
-            try:
-                buffer.close()
-            except Exception as exc:
-                logger.debug(f"{LOG_TAG} {t('log.log_cleanup_failed', exc=exc)}")
+            buffer.close()
 
     async def _save_config(self, values: dict[str, Any]) -> None:
         """Persist view-submitted config through AstrBotConfig and apply it.
@@ -105,7 +95,9 @@ class QQBotToolsPlugin(Star):
             # sync during reload/restart cannot run concurrently with this one.
             await self._web_api.run_startup_sync("all")
         except Exception as exc:
-            logger.error(
+            log_message(
+                logger,
+                "error",
                 f"{LOG_TAG} {t('log.startup_sync_failed', exc=exc)}",
                 exc_info=True,
             )
