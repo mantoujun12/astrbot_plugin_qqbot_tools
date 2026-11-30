@@ -1,0 +1,119 @@
+name: Bump Version
+
+# 手动选择递增级别，复用仓库内的版本脚本并创建发布 PR。
+on:
+  workflow_dispatch:
+    inputs:
+      level:
+        description: 语义化版本递增级别
+        required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: version-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    name: Create Version Bump PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Bump version files
+        id: bump
+        shell: bash
+        env:
+          LEVEL: ${{ inputs.level }}
+        run: |
+          set -euo pipefail
+          case "$LEVEL" in
+            patch | minor | major) ;;
+            *)
+              echo "::error::Unsupported version bump level: $LEVEL"
+              exit 1
+              ;;
+          esac
+
+          PREVIOUS=$(grep -E '^version:' metadata.yaml | awk '{print $2}' | tr -d '"' | tr -d "'")
+          python3 scripts/bump_version.py "$LEVEL"
+          python3 scripts/bump_version.py --check
+          VERSION=$(grep -E '^version:' metadata.yaml | awk '{print $2}' | tr -d '"' | tr -d "'")
+          BRANCH="chore/release-$VERSION"
+
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid bumped version: $VERSION"
+            exit 1
+          fi
+          if git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" >/dev/null 2>&1; then
+            echo "::error::Branch $BRANCH already exists; finish or close its release PR first."
+            exit 1
+          fi
+
+          {
+            echo "previous=$PREVIOUS"
+            echo "version=$VERSION"
+            echo "branch=$BRANCH"
+          } >> "$GITHUB_OUTPUT"
+          git diff --check
+
+      - name: Commit and push version bump
+        shell: bash
+        env:
+          BRANCH: ${{ steps.bump.outputs.branch }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add metadata.yaml core/constants.py web/custom/package.json
+          if git diff --cached --quiet; then
+            echo "::error::The version bump produced no changes."
+            exit 1
+          fi
+          git commit -m "chore: release $VERSION"
+          git push -u origin "$BRANCH"
+
+      - name: Create release PR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.bump.outputs.branch }}
+          LEVEL: ${{ inputs.level }}
+          PREVIOUS: ${{ steps.bump.outputs.previous }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          set -euo pipefail
+          gh pr create \
+            --base master \
+            --head "$BRANCH" \
+            --title "chore: release $VERSION" \
+            --body-file - <<EOF
+          ## Version bump
+
+          - Level: \`$LEVEL\`
+          - Version: \`$PREVIOUS\` → \`$VERSION\`
+          - Updated \`metadata.yaml\`, \`core/constants.py\`, and \`web/custom/package.json\`.
+
+          ## Before merging
+
+          - [ ] Move the completed \`CHANGELOG.md\` entries out of \`[Unreleased]\` and add the release date.
+          - [ ] Confirm the plugin package and frontend artifacts are ready for release.
+
+          Merging this PR changes \`metadata.yaml\` on \`master\` and triggers the Auto Release workflow.
+          EOF

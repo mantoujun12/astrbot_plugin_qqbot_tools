@@ -47,6 +47,8 @@ metadata.yaml              Plugin metadata; the only version source
 views/custom/              Built view artifacts (generated; never edit by hand)
 web/custom/                View frontend source (Vue 3 + TS + Vite + Vuetify 4 + SCSS)
 scripts/                   bump_version.py, package_plugin.py
+.github/workflows/         bump.yml (manual version PR), release.yml (tag + GitHub Release)
+.github/ISSUE_TEMPLATE/    Bug/feature forms and contact links
 ```
 
 ## Development commands
@@ -138,4 +140,6 @@ Conventional Commits, English messages, one concern per commit:
 
 - `CHANGELOG.md` follows Keep a Changelog; unreleased work goes under `## [Unreleased]`.
 - `metadata.yaml` `changelog_url` points at the raw `CHANGELOG.md` on the default branch and must stay anonymously fetchable as Markdown (marketplace spec section 7.3); bump it together with `version`.
+- `.github/workflows/bump.yml` manually bumps `patch` / `minor` / `major` through `scripts/bump_version.py` and opens a `chore/release-vX.Y.Z` PR; it never auto-merges, so release notes and built assets can be reviewed first.
+- `.github/workflows/release.yml` runs when `metadata.yaml` changes on `master` (or on manual retry), builds the zip, and idempotently creates the version tag and GitHub Release.
 - `scripts/package_plugin.py` builds the release zip with only the files AstrBot reads (`metadata.yaml`, `main.py`, `_conf_schema.json`, `requirements.txt`, `README.md`, `LICENSE`, `core/`, `.astrbot-plugin/`, `views/`); `web`, `.github`, `CHANGELOG.md` never ship.
