@@ -36,7 +36,7 @@ core/                      Plugin Python package; all business logic lives here
 ├─ menu_syncer.py          C2C custom menu sync per robot
 ├─ sync_runner.py          Single-flight background sync task + SSE event buffer
 ├─ state.py                panel_state.yaml / menu_state.yaml stores
-├─ log_stream.py           Plugin log ring buffer + SSE subscription
+├─ log_stream.py           Explicit AstrBot logger calls + plugin log ring buffer + SSE subscription
 ├─ redaction.py            Credential redaction for upstream responses and logs
 ├─ paths.py                Plugin data dir resolution (astrbot.api.util only)
 ├─ web_api.py              View Web API bundle (status/config/robots/sync/logs)
@@ -88,7 +88,7 @@ python scripts/package_plugin.py          # build dist/<name>-<version>.zip
 6. `robots.json` reads fail loudly (`RobotConfigError`); never silently fall back to an empty config, or a broken file would wipe live panels/menus on the next sync. Saves use optimistic concurrency on `version`; stale writes get HTTP 409.
 7. All panel writes go through `PanelSyncer`, all menu writes through `MenuSynchronizer`; both emit structured events consumed by `core/sync_runner.py`. Only one sync run at a time; `start()` returns `False` while busy.
 8. Async code is `async`/`await` throughout, including progress/event callbacks (`Awaitable`).
-9. Logging uses `from astrbot.api import logger` with the `[qqbot-tools]` prefix; runtime strings live in `core/i18n/*.json` — do not hardcode log text in code.
+9. Logging uses `from astrbot.api import logger` with the `[qqbot-tools]` prefix; call `core.log_stream.log_message()` so entries also reach the plugin log page. Never import built-in `logging` or third-party logging frameworks, and never install handlers or sinks on host loggers. Runtime strings live in `core/i18n/*.json` — do not hardcode log text in code.
 10. Runtime data is written under AstrBot's `data/plugin_data/astrbot_plugin_qqbot_tools/` (resolve via `core/paths.py`, which uses `astrbot.api.util.get_astrbot_plugin_data_path`), never into the repo.
 11. `ClientSecret` may only appear masked in responses, logs and the frontend; upstream QQ API errors must be redacted via `core/redaction.py` before being formatted into exceptions or logs. On save, an empty `secret` means "keep the stored secret for the same appid"; new robots must provide one.
 12. The view Web API is registered under `/<plugin_name>/` in `core/web_api.py`:

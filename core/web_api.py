@@ -42,7 +42,7 @@ from .constants import (
     SCENES,
 )
 from .i18n import t
-from .log_stream import LogBuffer, LogSubscriberLimitError
+from .log_stream import LogBuffer, LogSubscriberLimitError, log_message
 from .menu import menu_from_entries, menu_stats
 from .menu_syncer import MenuSynchronizer
 from .panel_syncer import PanelSyncer
@@ -242,7 +242,9 @@ class WebApiBundle:
         try:
             robot_config = load_robot_config(self._data_dir)
         except RobotConfigError as exc:
-            logger.error(
+            log_message(
+                logger,
+                "error",
                 f"{LOG_TAG} {t('log.robot_config_read_failed', exc=exc)}",
                 exc_info=True,
             )
@@ -287,7 +289,9 @@ class WebApiBundle:
             try:
                 await self._save_config(values)
             except Exception as exc:
-                logger.error(
+                log_message(
+                    logger,
+                    "error",
                     f"{LOG_TAG} {t('log.config_save_failed', exc=exc)}",
                     exc_info=True,
                 )
@@ -320,7 +324,9 @@ class WebApiBundle:
         try:
             config = self._load_robots()
         except RobotConfigError as exc:
-            logger.error(
+            log_message(
+                logger,
+                "error",
                 f"{LOG_TAG} {t('log.robot_config_read_failed', exc=exc)}",
                 exc_info=True,
             )
@@ -341,7 +347,9 @@ class WebApiBundle:
             try:
                 existing = self._load_robots()
             except RobotConfigError as exc:
-                logger.error(
+                log_message(
+                    logger,
+                    "error",
                     f"{LOG_TAG} {t('log.robot_config_read_failed', exc=exc)}",
                     exc_info=True,
                 )
@@ -365,7 +373,9 @@ class WebApiBundle:
             try:
                 save_robot_config(self._data_dir, config)
             except RobotConfigError as exc:
-                logger.error(
+                log_message(
+                    logger,
+                    "error",
                     f"{LOG_TAG} {t('log.robot_config_save_failed', exc=exc)}",
                     exc_info=True,
                 )

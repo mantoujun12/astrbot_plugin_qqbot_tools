@@ -31,7 +31,7 @@ from .i18n import (
     initialize,
     t,
 )
-from .log_stream import LogBuffer, LogEntry
+from .log_stream import LogBuffer, LogEntry, log_message, set_log_buffer
 from .menu import menu_from_entries, menu_stats, normalize_link, validate_menu_entries
 from .menu_syncer import MenuSynchronizer
 from .panel_syncer import EventCallback, PanelSyncer, PanelSyncError, ProgressCallback
@@ -96,6 +96,7 @@ __all__ = [
     "get_theme_colors",
     "initialize",
     "load_robot_config",
+    "log_message",
     "mask_appid",
     "mask_secret",
     "menu_digest",
@@ -108,6 +109,7 @@ __all__ = [
     "robot_item_counts",
     "save_config_values",
     "save_robot_config",
+    "set_log_buffer",
     "t",
     "validate_menu_entries",
     "validate_robot_config",

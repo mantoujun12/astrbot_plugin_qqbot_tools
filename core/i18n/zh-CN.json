@@ -19,8 +19,6 @@
   "log.progress_callback_failed": "进度回调失败：{exc}",
   "log.event_callback_failed": "事件回调失败：{exc}",
   "log.stream_entry_truncated": "…（日志已截断）",
-  "log.log_capture_unavailable": "无法安装插件日志查看器，已继续启动：{exc}",
-  "log.log_cleanup_failed": "清理插件日志采集器失败：{exc}",
 
   "log.load_panel_state_failed": "读取面板状态失败：{exc}",
   "log.save_panel_state_failed": "保存面板状态失败：{exc}",

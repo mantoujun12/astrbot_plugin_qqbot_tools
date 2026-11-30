@@ -21,6 +21,7 @@ from typing import Any
 from astrbot.api import logger
 
 from .constants import LOG_TAG
+from .log_stream import log_message
 
 SUPPORTED_LANGUAGES: tuple[str, ...] = ("zh-CN", "en-US", "ru-RU", "ja-JP")
 DEFAULT_LANGUAGE: str = "zh-CN"
@@ -60,14 +61,16 @@ class Translator:
             language = DEFAULT_LANGUAGE
         target = (language or DEFAULT_LANGUAGE).strip()
         if target not in SUPPORTED_LANGUAGES:
-            logger.warning(
+            log_message(
+                logger,
+                "warning",
                 f"{LOG_TAG} "
                 + self._diagnostic(
                     "log.unsupported_language",
                     f"unsupported language={target!r}, fallback to {DEFAULT_LANGUAGE}",
                     language=target,
                     fallback=DEFAULT_LANGUAGE,
-                )
+                ),
             )
             target = DEFAULT_LANGUAGE
         if target == self._fallback_lang:
@@ -75,14 +78,16 @@ class Translator:
         else:
             loaded = self._load_dict(target)
             if not loaded:
-                logger.warning(
+                log_message(
+                    logger,
+                    "warning",
                     f"{LOG_TAG} "
                     + self._diagnostic(
                         "log.locale_not_loaded",
                         f"no translations loaded for {target}, fallback to {DEFAULT_LANGUAGE}",
                         language=target,
                         fallback=DEFAULT_LANGUAGE,
-                    )
+                    ),
                 )
                 self._active = self._fallback
                 target = DEFAULT_LANGUAGE
@@ -102,7 +107,9 @@ class Translator:
         try:
             return template.format(**kwargs)
         except Exception as exc:
-            logger.debug(
+            log_message(
+                logger,
+                "debug",
                 f"{LOG_TAG} "
                 + self._diagnostic(
                     "log.i18n_format_failed",
@@ -110,7 +117,7 @@ class Translator:
                     key=key,
                     kwargs=kwargs,
                     exc=exc,
-                )
+                ),
             )
             return template
 
@@ -126,37 +133,43 @@ class Translator:
         """Load one locale JSON file; any failure returns {} with a warning."""
         path = self.locales_dir / f"{language}.json"
         if not path.exists():
-            logger.warning(
+            log_message(
+                logger,
+                "warning",
                 f"{LOG_TAG} "
                 + self._diagnostic(
                     "log.locale_file_missing",
                     f"locale file not found: {path}",
                     path=path,
-                )
+                ),
             )
             return {}
         try:
             with path.open("r", encoding="utf-8") as f:
                 data = json.load(f)
         except Exception as exc:
-            logger.warning(
+            log_message(
+                logger,
+                "warning",
                 f"{LOG_TAG} "
                 + self._diagnostic(
                     "log.locale_load_failed",
                     f"load locale {path} failed: {exc}",
                     path=path,
                     exc=exc,
-                )
+                ),
             )
             return {}
         if not isinstance(data, dict):
-            logger.warning(
+            log_message(
+                logger,
+                "warning",
                 f"{LOG_TAG} "
                 + self._diagnostic(
                     "log.locale_not_object",
                     f"locale {path} is not a JSON object, ignored",
                     path=path,
-                )
+                ),
             )
             return {}
         return {str(k): v for k, v in data.items() if isinstance(v, str)}

@@ -27,6 +27,7 @@ from astrbot.api import logger
 
 from .constants import LOG_TAG
 from .i18n import t
+from .log_stream import log_message
 
 PANEL_STATE_FILENAME = "panel_state.yaml"
 MENU_STATE_FILENAME = "menu_state.yaml"
@@ -49,7 +50,7 @@ def _atomic_write_yaml(path: Path, data: dict[str, Any], *, error_key: str) -> N
         os.replace(tmp_path, path)
         tmp_path = None
     except Exception as exc:
-        logger.error(f"{LOG_TAG} {t(error_key, exc=exc)}")
+        log_message(logger, "error", f"{LOG_TAG} {t(error_key, exc=exc)}")
     finally:
         if fd is not None:
             try:
@@ -87,7 +88,7 @@ class PanelStateStore:
                     }
             return normalized
         except Exception as exc:
-            logger.warning(f"{LOG_TAG} {t('log.load_panel_state_failed', exc=exc)}")
+            log_message(logger, "warning", f"{LOG_TAG} {t('log.load_panel_state_failed', exc=exc)}")
             return {}
 
     def save(self, state: dict[str, dict[str, str]]) -> None:
@@ -98,7 +99,9 @@ class PanelStateStore:
             if self.state_file.exists():
                 self.state_file.unlink()
         except Exception as exc:
-            logger.warning(f"{LOG_TAG} {t('log.clear_panel_state_failed', exc=exc)}")
+            log_message(
+                logger, "warning", f"{LOG_TAG} {t('log.clear_panel_state_failed', exc=exc)}"
+            )
 
 
 def menu_digest(menu: dict[str, Any]) -> str:
@@ -126,10 +129,10 @@ class MenuStateStore:
             with self.state_file.open("r", encoding="utf-8") as file:
                 data = yaml.safe_load(file) or {}
         except Exception as exc:
-            logger.warning(f"{LOG_TAG} {t('log.load_menu_state_failed', exc=exc)}")
+            log_message(logger, "warning", f"{LOG_TAG} {t('log.load_menu_state_failed', exc=exc)}")
             return {}
         if not isinstance(data, dict):
-            logger.warning(f"{LOG_TAG} {t('log.menu_state_not_mapping')}")
+            log_message(logger, "warning", f"{LOG_TAG} {t('log.menu_state_not_mapping')}")
             return {}
         return {str(key): str(value) for key, value in data.items() if value}
 
