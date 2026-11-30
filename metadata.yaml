@@ -2,7 +2,7 @@ name: astrbot_plugin_qqbot_tools
 display_name: QQ 机器人工具集
 desc: 提供一些实用工具，增强 QQ 官方机器人的使用体验。目前支持自定义指令面板与自定义菜单：在插件视图中按机器人配置指令条目与私聊菜单，插件将它们写入 QQ 官方机器人。
 short_desc: 为 QQ 官方机器人添加一些实用工具
-version: v1.0.0
+version: v1.0.1
 author: 一张白纸
 social_link: https://github.com/mantoujun12
 repo: https://github.com/mantoujun12/astrbot_plugin_qqbot_tools
