@@ -8,8 +8,9 @@ metadata.yaml 是插件的唯一版本源，`.github/workflows/release.yml` 在�
 - core/constants.py：`PLUGIN_VERSION = "v0.6.0"` —— 插件运行期上报的版本（@register / 视图）
 - web/custom/package.json：`"version": "0.6.0"` —— npm 侧版本号，不带 v 前缀
 
-CHANGELOG.md 的 `[Unreleased]` 段落与前端 mock 假数据不在这里改：前者需要人来写发布说明，
-后者只是本地 dev 的假数据，不是版本源。
+CHANGELOG.md 的 `[Unreleased]` 段落不在这里改：发布说明需要人来整理。
+前端 mock 通过 web/custom/src/version.ts 复用 package.json 的版本号；views/custom/
+是构建产物，由 bump 工作流运行 pnpm build 同步更新。
 
 用法：
     python scripts/bump_version.py                  # 交互式选择 patch / minor / major / 自定义

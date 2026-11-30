@@ -5,6 +5,7 @@
  * common.mockBanner notice so fake data is never mistaken for real state.
  */
 
+import { PLUGIN_VERSION } from '../version'
 import type { PluginConfig, RobotsConfig, StatusResponse } from './types'
 
 export function mockPluginConfig(): PluginConfig {
@@ -59,7 +60,7 @@ export function mockRobotsConfig(): RobotsConfig {
 
 export function mockStatus(): StatusResponse {
   return {
-    plugin: { name: 'astrbot_plugin_qqbot_tools', version: 'v1.0.0' },
+    plugin: { name: 'astrbot_plugin_qqbot_tools', version: PLUGIN_VERSION },
     language: 'zh-CN',
     sync: { running: false },
     counts: {

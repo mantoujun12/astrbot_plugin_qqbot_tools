@@ -34,6 +34,18 @@ jobs:
           ref: master
           fetch-depth: 0
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/custom/pnpm-lock.yaml
+
       - name: Bump version files
         id: bump
         shell: bash
@@ -71,6 +83,16 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           git diff --check
 
+      - name: Install frontend dependencies
+        working-directory: web/custom
+        shell: bash
+        run: pnpm install --frozen-lockfile
+
+      - name: Rebuild view artifacts
+        working-directory: web/custom
+        shell: bash
+        run: pnpm build
+
       - name: Commit and push version bump
         shell: bash
         env:
@@ -81,7 +103,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git add metadata.yaml core/constants.py web/custom/package.json
+          git add metadata.yaml core/constants.py web/custom/package.json views/custom
+          git diff --cached --check
           if git diff --cached --quiet; then
             echo "::error::The version bump produced no changes."
             exit 1
@@ -109,11 +132,12 @@ jobs:
           - Level: \`$LEVEL\`
           - Version: \`$PREVIOUS\` → \`$VERSION\`
           - Updated \`metadata.yaml\`, \`core/constants.py\`, and \`web/custom/package.json\`.
+          - Rebuilt and included \`views/custom/\` so the sidebar and mock status use the new version.
 
           ## Before merging
 
           - [ ] Move the completed \`CHANGELOG.md\` entries out of \`[Unreleased]\` and add the release date.
-          - [ ] Confirm the plugin package and frontend artifacts are ready for release.
+          - [ ] Review the rebuilt \`views/custom/\` changes.
 
           Merging this PR changes \`metadata.yaml\` on \`master\` and triggers the Auto Release workflow.
           EOF
