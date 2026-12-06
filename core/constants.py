@@ -6,7 +6,7 @@ import re
 
 PLUGIN_NAME = "astrbot_plugin_qqbot_tools"
 # Keep in sync with metadata.yaml's version; scripts/bump_version.py updates both.
-PLUGIN_VERSION = "v1.0.1"
+PLUGIN_VERSION = "v1.0.2"
 LOG_TAG = "[qqbot-tools]"
 
 # QQ command panel scenes.
