@@ -22,7 +22,6 @@
 
   "log.load_panel_state_failed": "не удалось загрузить состояние панелей: {exc}",
   "log.save_panel_state_failed": "не удалось сохранить состояние панелей: {exc}",
-  "log.clear_panel_state_failed": "не удалось очистить состояние панелей: {exc}",
   "log.load_menu_state_failed": "не удалось загрузить состояние меню: {exc}",
   "log.save_menu_state_failed": "не удалось сохранить состояние меню: {exc}",
   "log.menu_state_not_mapping": "состояние меню не является отображением, проигнорировано",

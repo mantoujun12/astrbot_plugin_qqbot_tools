@@ -104,10 +104,9 @@ class QQBotToolsPlugin(Star):
 
     async def terminate(self) -> None:
         """Cancel background work and close the HTTP session on unload."""
-        if self._web_api is not None:
-            # Sync runs in the background; cancel it first so requests cannot
-            # hit a closed HTTP session after unload.
-            await self._web_api.runner.cancel()
+        # Sync runs in the background; cancel it first so requests cannot
+        # hit a closed HTTP session after unload.
+        await self._web_api.runner.cancel()
         if self._http is not None and not self._http.closed:
             await self._http.close()
         self._http = None

@@ -1,49 +1,44 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { mdiDeleteOutline, mdiPlus } from '@mdi/js'
+import EditorAlerts from '../components/common/EditorAlerts.vue'
+import MockBanner from '../components/common/MockBanner.vue'
 import RobotSelectorList from '../components/robot/RobotSelectorList.vue'
 import { useBridge } from '../composables/useBridge'
-import { SCENE_KEYS, useRobotsConfig } from '../composables/useRobotsConfig'
+import { robotKey } from '../composables/robotKey'
+import { useRobotsConfig } from '../composables/useRobotsConfig'
+import { useRobotsSave } from '../composables/useRobotsSave'
+import { SCENE_KEYS, useSceneLabels } from '../composables/useSceneLabels'
 import type { Robot, SceneKey } from '../api/types'
 
 const { t, hasBackend, isDark } = useBridge()
+const { robots, panelLimits, loading, loadError, load } = useRobotsConfig()
 const {
-  robots,
-  panelLimits,
-  loading,
+  visible: snackbar,
+  text: snackbarText,
+  color: snackbarColor,
   saving,
-  loadError,
   conflict,
   canSave,
-  load,
-  save,
-} = useRobotsConfig()
+  saveWithFeedback,
+} = useRobotsSave()
+const { sceneLabel } = useSceneLabels()
 
 const selectedId = ref('')
 const activeScene = ref<SceneKey>('c2c')
-const snackbar = ref(false)
-const snackbarText = ref('')
-const snackbarColor = ref('success')
 
 onMounted(() => void load())
 
 const selected = computed<Robot | null>(
-  () => robots.value.find((robot) => robot.id === selectedId.value) ?? robots.value[0] ?? null,
+  () =>
+    robots.value.find((robot) => robotKey(robot) === selectedId.value) ??
+    robots.value[0] ??
+    null,
 )
 
 const scene = computed(() => selected.value?.panel.scenes[activeScene.value] ?? null)
 
 const sceneItems = computed(() => scene.value?.items ?? [])
-
-function sceneLabel(key: SceneKey): string {
-  const fallbacks: Record<SceneKey, string> = {
-    c2c: '单聊',
-    group: '群聊',
-    channel: '文字子频道',
-    dm: '频道私信',
-  }
-  return t(`views.custom.panel.scene.${key}`, fallbacks[key])
-}
 
 function addItem(): void {
   scene.value?.items.push({ name: '', desc: '' })
@@ -51,32 +46,6 @@ function addItem(): void {
 
 function removeItem(index: number): void {
   scene.value?.items.splice(index, 1)
-}
-
-function notify(text: string, color: string): void {
-  snackbarText.value = text
-  snackbarColor.value = color
-  snackbar.value = true
-}
-
-async function onSave(): Promise<void> {
-  try {
-    const ok = await save()
-    if (ok) {
-      notify(t('views.custom.common.saved', '已保存'), 'success')
-    }
-  } catch (error) {
-    if (conflict.value) {
-      notify(t('views.custom.common.conflict', '配置已被其他页面更新，请刷新后重试。'), 'error')
-    } else {
-      notify(
-        `${t('views.custom.common.saveFailed', '保存失败')}: ${
-          error instanceof Error ? error.message : String(error)
-        }`,
-        'error',
-      )
-    }
-  }
 }
 </script>
 
@@ -88,27 +57,19 @@ async function onSave(): Promise<void> {
           <h1 class="dashboard-title">{{ t('views.custom.panel.title', '指令面板') }}</h1>
         </div>
         <div class="dashboard-header-actions">
-          <v-btn color="primary" variant="flat" :loading="saving" :disabled="!canSave" @click="onSave">
+          <v-btn color="primary" variant="flat" :loading="saving" :disabled="!canSave" @click="saveWithFeedback">
             {{ saving ? t('views.custom.common.saving', '保存中…') : t('views.custom.common.save', '保存') }}
           </v-btn>
         </div>
       </div>
 
-      <v-alert
-        v-if="!hasBackend"
-        type="info"
-        variant="tonal"
-        class="mb-4"
-        :text="t('views.custom.common.mockBanner', '本地开发模式：未连接 AstrBot，当前展示为模拟数据，保存与同步不可用。')"
+      <MockBanner v-if="!hasBackend" />
+      <EditorAlerts
+        :conflict="conflict"
+        :load-error="loadError"
+        :loading="loading"
+        @refresh="load(true)"
       />
-      <v-alert v-if="conflict" type="warning" variant="tonal" class="mb-4">
-        {{ t('views.custom.common.conflict', '配置已被其他页面更新，请刷新后重试。') }}
-        <v-btn variant="text" size="small" class="ml-2" @click="load(true)">
-          {{ t('views.custom.common.refresh', '刷新') }}
-        </v-btn>
-      </v-alert>
-      <v-alert v-if="loadError" type="error" variant="tonal" class="mb-4" :text="loadError" />
-      <v-progress-linear v-if="loading" indeterminate color="primary" class="mb-4" rounded />
 
       <div v-if="!loading && !robots.length" class="dashboard-card dashboard-card--padded qc-logs-empty">
         <div class="qc-logs-empty-title">{{ t('views.custom.panel.noRobots', '还没有机器人，请先到「机器人」页添加。') }}</div>
@@ -120,7 +81,8 @@ async function onSave(): Promise<void> {
       <div v-else-if="robots.length" class="dashboard-card qc-editor-shell">
         <RobotSelectorList
           :robots="robots"
-          :selected-id="selected?.id ?? ''"
+          :selected-id="selected ? robotKey(selected) : ''"
+          :item-key="robotKey"
           :label="t('views.custom.panel.selectRobot', '选择机器人')"
           @update:selected-id="selectedId = $event"
         />

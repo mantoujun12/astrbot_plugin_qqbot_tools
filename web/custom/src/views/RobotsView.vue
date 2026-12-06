@@ -1,54 +1,38 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { mdiDeleteOutline, mdiPlus } from '@mdi/js'
+import EditorAlerts from '../components/common/EditorAlerts.vue'
+import MockBanner from '../components/common/MockBanner.vue'
 import RobotSelectorList from '../components/robot/RobotSelectorList.vue'
 import { useBridge } from '../composables/useBridge'
+import { robotKey } from '../composables/robotKey'
 import { emptyRobot, useRobotsConfig } from '../composables/useRobotsConfig'
+import { useRobotsSave } from '../composables/useRobotsSave'
 
 const { t, hasBackend, isDark } = useBridge()
+const { config, robots, loading, loadError, load } = useRobotsConfig()
 const {
-  config,
-  robots,
-  loading,
+  visible: snackbar,
+  text: snackbarText,
+  color: snackbarColor,
   saving,
-  loadError,
   conflict,
   canSave,
-  load,
-  save,
-} = useRobotsConfig()
+  saveWithFeedback,
+} = useRobotsSave()
 
 const selectedId = ref('')
-const snackbar = ref(false)
-const snackbarText = ref('')
-const snackbarColor = ref('success')
 const deleteTarget = ref('')
 
 onMounted(() => void load())
 
 const selected = computed(() => {
-  const found = robots.value.find((robot) => keyOf(robot) === selectedId.value)
+  const found = robots.value.find((robot) => robotKey(robot) === selectedId.value)
   return found ?? robots.value[0] ?? null
 })
 
-let draftSeq = 0
-// Client-side selection keys for drafts that have no id/appid yet; kept out
-// of the payload so placeholder values are never submitted.
-const draftKeys = new WeakMap<object, string>()
-
-function keyOf(robot: { id: string; appid: string }): string {
-  if (robot.id) return robot.id
-  if (robot.appid) return `appid:${robot.appid}`
-  let key = draftKeys.get(robot)
-  if (!key) {
-    key = `draft:${++draftSeq}`
-    draftKeys.set(robot, key)
-  }
-  return key
-}
-
 function select(robot: { id: string; appid: string }): void {
-  selectedId.value = keyOf(robot)
+  selectedId.value = robotKey(robot)
 }
 
 function addRobot(): void {
@@ -59,47 +43,21 @@ function addRobot(): void {
 }
 
 function requestDelete(robot: { id: string; appid: string; name: string }): void {
-  deleteTarget.value = keyOf(robot)
+  deleteTarget.value = robotKey(robot)
 }
 
 const deleteTargetName = computed(() => {
-  const robot = robots.value.find((item) => keyOf(item) === deleteTarget.value)
+  const robot = robots.value.find((item) => robotKey(item) === deleteTarget.value)
   return robot?.name || robot?.appid || ''
 })
 
 function confirmDelete(): void {
   if (!config.value) return
   config.value.robots = config.value.robots.filter(
-    (robot) => keyOf(robot) !== deleteTarget.value,
+    (robot) => robotKey(robot) !== deleteTarget.value,
   )
   deleteTarget.value = ''
   selectedId.value = ''
-}
-
-function notify(text: string, color: string): void {
-  snackbarText.value = text
-  snackbarColor.value = color
-  snackbar.value = true
-}
-
-async function onSave(): Promise<void> {
-  try {
-    const ok = await save()
-    if (ok) {
-      notify(t('views.custom.common.saved', '已保存'), 'success')
-    }
-  } catch (error) {
-    if (conflict.value) {
-      notify(t('views.custom.common.conflict', '配置已被其他页面更新，请刷新后重试。'), 'error')
-    } else {
-      notify(
-        `${t('views.custom.common.saveFailed', '保存失败')}: ${
-          error instanceof Error ? error.message : String(error)
-        }`,
-        'error',
-      )
-    }
-  }
 }
 
 const platformOptions = [
@@ -119,27 +77,19 @@ const platformOptions = [
           <v-btn color="primary" :prepend-icon="mdiPlus" variant="tonal" :disabled="!config" @click="addRobot">
             {{ t('views.custom.robots.add', '添加机器人') }}
           </v-btn>
-          <v-btn color="primary" variant="flat" :loading="saving" :disabled="!canSave" @click="onSave">
+          <v-btn color="primary" variant="flat" :loading="saving" :disabled="!canSave" @click="saveWithFeedback">
             {{ saving ? t('views.custom.common.saving', '保存中…') : t('views.custom.common.save', '保存') }}
           </v-btn>
         </div>
       </div>
 
-      <v-alert
-        v-if="!hasBackend"
-        type="info"
-        variant="tonal"
-        class="mb-4"
-        :text="t('views.custom.common.mockBanner', '本地开发模式：未连接 AstrBot，当前展示为模拟数据，保存与同步不可用。')"
+      <MockBanner v-if="!hasBackend" />
+      <EditorAlerts
+        :conflict="conflict"
+        :load-error="loadError"
+        :loading="loading"
+        @refresh="load(true)"
       />
-      <v-alert v-if="conflict" type="warning" variant="tonal" class="mb-4">
-        {{ t('views.custom.common.conflict', '配置已被其他页面更新，请刷新后重试。') }}
-        <v-btn variant="text" size="small" class="ml-2" @click="load(true)">
-          {{ t('views.custom.common.refresh', '刷新') }}
-        </v-btn>
-      </v-alert>
-      <v-alert v-if="loadError" type="error" variant="tonal" class="mb-4" :text="loadError" />
-      <v-progress-linear v-if="loading" indeterminate color="primary" class="mb-4" rounded />
 
       <div v-if="!loading && !robots.length" class="dashboard-card dashboard-card--padded qc-logs-empty">
         <div class="qc-logs-empty-title">{{ t('views.custom.robots.empty.title', '还没有机器人') }}</div>
@@ -154,8 +104,8 @@ const platformOptions = [
       <div v-else-if="robots.length" class="dashboard-card qc-editor-shell">
         <RobotSelectorList
           :robots="robots"
-          :selected-id="selected ? keyOf(selected) : ''"
-          :item-key="keyOf"
+          :selected-id="selected ? robotKey(selected) : ''"
+          :item-key="robotKey"
           :label="t('views.custom.panel.selectRobot', '选择机器人')"
           show-platform
           @update:selected-id="selectedId = $event"

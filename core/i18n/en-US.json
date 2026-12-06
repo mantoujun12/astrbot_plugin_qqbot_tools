@@ -22,7 +22,6 @@
 
   "log.load_panel_state_failed": "failed to load panel state: {exc}",
   "log.save_panel_state_failed": "failed to save panel state: {exc}",
-  "log.clear_panel_state_failed": "failed to clear panel state: {exc}",
   "log.load_menu_state_failed": "failed to load menu state: {exc}",
   "log.save_menu_state_failed": "failed to save menu state: {exc}",
   "log.menu_state_not_mapping": "menu state is not a mapping, ignored",

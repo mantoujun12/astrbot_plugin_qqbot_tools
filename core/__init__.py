@@ -11,7 +11,6 @@ from .config import (
 )
 from .constants import (
     DEFAULT_PRIMARY_COLOR,
-    DEFAULT_SCENES,
     DEFAULT_SECONDARY_COLOR,
     LOG_TAG,
     MENU_LIMITS,
@@ -56,7 +55,6 @@ from .web_api import WebApiBundle, build_status, register_web_apis
 __all__ = [
     "DEFAULT_LANGUAGE",
     "DEFAULT_PRIMARY_COLOR",
-    "DEFAULT_SCENES",
     "DEFAULT_SECONDARY_COLOR",
     "EventCallback",
     "LOG_TAG",

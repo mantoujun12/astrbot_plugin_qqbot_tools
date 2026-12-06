@@ -10,9 +10,8 @@
 import { computed, readonly, ref } from 'vue'
 import { ConfigConflictError, fetchRobots, saveRobots } from '../api/client'
 import { useBridge } from './useBridge'
-import type { MenuEntry, Robot, RobotsConfig, SceneKey } from '../api/types'
-
-export const SCENE_KEYS: SceneKey[] = ['c2c', 'group', 'channel', 'dm']
+import { SCENE_KEYS } from './useSceneLabels'
+import type { MenuEntry, Robot, RobotsConfig } from '../api/types'
 
 export function emptyScenes(): Robot['panel']['scenes'] {
   return {

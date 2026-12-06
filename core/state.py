@@ -94,15 +94,6 @@ class PanelStateStore:
     def save(self, state: dict[str, dict[str, str]]) -> None:
         _atomic_write_yaml(self.state_file, dict(state), error_key="log.save_panel_state_failed")
 
-    def clear(self) -> None:
-        try:
-            if self.state_file.exists():
-                self.state_file.unlink()
-        except Exception as exc:
-            log_message(
-                logger, "warning", f"{LOG_TAG} {t('log.clear_panel_state_failed', exc=exc)}"
-            )
-
 
 def menu_digest(menu: dict[str, Any]) -> str:
     """Stable digest used to detect menu content changes."""
@@ -138,9 +129,6 @@ class MenuStateStore:
 
     def save(self, state: dict[str, str]) -> None:
         _atomic_write_yaml(self.state_file, dict(state), error_key="log.save_menu_state_failed")
-
-    def digest_for(self, appid: str, scene: str = "c2c") -> str | None:
-        return self.load().get(self.scoped_key(appid, scene))
 
     def mark_synced(self, appid: str, menu: dict[str, Any], scene: str = "c2c") -> None:
         """Record the digest after a scene was successfully synced."""

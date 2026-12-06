@@ -8,18 +8,19 @@ import {
   mdiSync,
 } from '@mdi/js'
 import { fetchStatus } from '../api/client'
+import MockBanner from '../components/common/MockBanner.vue'
 import { useBridge } from '../composables/useBridge'
+import { useSceneLabels, SCENE_KEYS } from '../composables/useSceneLabels'
 import { useSyncRun } from '../composables/useSyncRun'
-import type { SceneKey, StatusResponse, SyncTarget } from '../api/types'
+import type { StatusResponse, SyncTarget } from '../api/types'
 
 const { t, hasBackend, isDark } = useBridge()
+const { sceneLabel } = useSceneLabels()
 const { state: syncState, available, running, start, attach, retry } = useSyncRun()
 
 const status = ref<StatusResponse | null>(null)
 const loading = ref(false)
 const error = ref('')
-
-const SCENE_ORDER: SceneKey[] = ['c2c', 'group', 'channel', 'dm']
 
 async function load(): Promise<void> {
   loading.value = true
@@ -104,16 +105,6 @@ async function triggerSync(target: SyncTarget): Promise<void> {
   }
 }
 
-function sceneLabel(scene: SceneKey): string {
-  const fallbacks: Record<SceneKey, string> = {
-    c2c: '单聊',
-    group: '群聊',
-    channel: '文字子频道',
-    dm: '频道私信',
-  }
-  return t(`views.custom.panel.scene.${scene}`, fallbacks[scene])
-}
-
 function sceneStateText(scene: { enabled: boolean; synced: boolean }): string {
   if (!scene.enabled) {
     return t('views.custom.status.robot.sceneDisabled', '未启用')
@@ -165,13 +156,7 @@ function menuStateColor(menu: { enabled: boolean; synced: boolean }): string {
         </v-btn>
       </header>
 
-      <v-alert
-        v-if="!hasBackend"
-        type="info"
-        variant="tonal"
-        class="mb-4"
-        :text="t('views.custom.common.mockBanner', '本地开发模式：未连接 AstrBot，当前展示为模拟数据，保存与同步不可用。')"
-      />
+      <MockBanner v-if="!hasBackend" />
       <v-alert v-if="error" type="error" variant="tonal" class="mb-4" :text="error" />
 
       <section class="metrics-grid" :aria-busy="loading">
@@ -242,7 +227,7 @@ function menuStateColor(menu: { enabled: boolean; synced: boolean }): string {
               <div class="robot-row-meta">{{ robot.appid }} · {{ robot.platform }}</div>
               <div class="d-flex flex-wrap ga-2 mt-2">
                 <v-chip
-                  v-for="scene in SCENE_ORDER"
+                  v-for="scene in SCENE_KEYS"
                   :key="scene"
                   size="small"
                   variant="tonal"
