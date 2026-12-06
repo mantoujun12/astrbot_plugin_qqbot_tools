@@ -73,7 +73,12 @@ class QQClient:
             raise
 
         self._token = str(data["access_token"])
-        expires_in = int(data.get("expires_in", 7200))
+        try:
+            expires_in = int(data.get("expires_in", 7200))
+        except (TypeError, ValueError):
+            # A malformed expires_in must not abort the sync; fall back to the
+            # documented default lifetime.
+            expires_in = 7200
         self._token_expire_at = now + max(expires_in - TOKEN_REFRESH_MARGIN, 60)
         return self._token
 

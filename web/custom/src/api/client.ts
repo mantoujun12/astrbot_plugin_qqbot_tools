@@ -31,8 +31,12 @@ export class ConfigConflictError extends Error {
 
 function isConflict(error: unknown): boolean {
   // The bridge only forwards `message` for plugin Web API errors; the backend
-  // answers stale robot config writes with HTTP 409 and this localized text.
-  return error instanceof Error && /409|conflict|重新载入|reload/i.test(error.message)
+  // answers stale robot config writes with HTTP 409 and the localized
+  // `web.robot_config_conflict` text of every shipped locale.
+  return (
+    error instanceof Error &&
+    /409|conflict|重新载入|reload|перезагруз|再読み込み/i.test(error.message)
+  )
 }
 
 export async function fetchStatus(): Promise<StatusResponse> {

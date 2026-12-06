@@ -2,8 +2,10 @@
 import { onMounted, ref } from 'vue'
 import { useTheme } from 'vuetify'
 import { fetchConfig, saveConfig } from '../api/client'
+import MockBanner from '../components/common/MockBanner.vue'
 import ThemeColorField from '../components/settings/ThemeColorField.vue'
 import { useBridge } from '../composables/useBridge'
+import { useSnackbar } from '../composables/useSnackbar'
 import { applyThemeColors, resolveThemeColors } from '../theme'
 
 const LANGUAGE_OPTIONS = [
@@ -22,9 +24,12 @@ const secondaryColor = ref('#2f86bd')
 const loading = ref(false)
 const saving = ref(false)
 const loadError = ref('')
-const snackbar = ref(false)
-const snackbarText = ref('')
-const snackbarColor = ref('success')
+const {
+  visible: snackbar,
+  text: snackbarText,
+  color: snackbarColor,
+  notify,
+} = useSnackbar()
 
 onMounted(async () => {
   loading.value = true
@@ -39,12 +44,6 @@ onMounted(async () => {
     loading.value = false
   }
 })
-
-function notify(text: string, color: string): void {
-  snackbarText.value = text
-  snackbarColor.value = color
-  snackbar.value = true
-}
 
 async function onSave(): Promise<void> {
   saving.value = true
@@ -86,13 +85,7 @@ async function onSave(): Promise<void> {
         </div>
       </div>
 
-      <v-alert
-        v-if="!hasBackend"
-        type="info"
-        variant="tonal"
-        class="mb-4"
-        :text="t('views.custom.common.mockBanner', '本地开发模式：未连接 AstrBot，当前展示为模拟数据，保存与同步不可用。')"
-      />
+      <MockBanner v-if="!hasBackend" />
       <v-alert v-if="loadError" type="error" variant="tonal" class="mb-4" :text="loadError" />
       <v-progress-linear v-if="loading" indeterminate color="primary" class="mb-4" rounded />
 

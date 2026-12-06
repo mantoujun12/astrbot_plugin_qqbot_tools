@@ -22,7 +22,6 @@
 
   "log.load_panel_state_failed": "读取面板状态失败：{exc}",
   "log.save_panel_state_failed": "保存面板状态失败：{exc}",
-  "log.clear_panel_state_failed": "清理面板状态失败：{exc}",
   "log.load_menu_state_failed": "读取菜单状态失败：{exc}",
   "log.save_menu_state_failed": "保存菜单状态失败：{exc}",
   "log.menu_state_not_mapping": "菜单状态不是映射结构，已忽略",

@@ -11,7 +11,6 @@ LOG_TAG = "[qqbot-tools]"
 
 # QQ command panel scenes.
 SCENES: tuple[str, ...] = ("c2c", "group", "channel", "dm")
-DEFAULT_SCENES: list[str] = ["c2c", "group"]
 
 # QQ command panel limits (https://bot.q.qq.com/wiki/develop/api-v2/).
 PANEL_ITEM_NAME_MAX = 14
@@ -45,7 +44,6 @@ HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 __all__ = [
     "DEFAULT_PRIMARY_COLOR",
-    "DEFAULT_SCENES",
     "DEFAULT_SECONDARY_COLOR",
     "HEX_COLOR_RE",
     "LOG_TAG",

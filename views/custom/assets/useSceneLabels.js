@@ -1,0 +1,1 @@
+import{br as e,pt as t}from"./index.js";var n=[`c2c`,`group`,`channel`,`dm`],r={c2c:`单聊`,group:`群聊`,channel:`文字子频道`,dm:`频道私信`};function i(){let{t:i}=t();function a(e){return i(`views.custom.panel.scene.${e}`,r[e])}return{sceneLabel:a,sceneOptions:e(()=>n.map(e=>({value:e,title:a(e)})))}}export{i as n,n as t};

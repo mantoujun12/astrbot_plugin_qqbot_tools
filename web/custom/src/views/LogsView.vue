@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { mdiDeleteSweepOutline, mdiMagnify } from '@mdi/js'
 import { subscribeLogs, type LogSubscription } from '../api/logs'
+import MockBanner from '../components/common/MockBanner.vue'
 import { useBridge } from '../composables/useBridge'
 import type { LogEvent, LogLevel } from '../api/types'
 
@@ -176,13 +177,7 @@ const connectionText = computed(() => {
         </div>
       </div>
 
-      <v-alert
-        v-if="!hasBackend"
-        type="info"
-        variant="tonal"
-        class="mb-4"
-        :text="t('views.custom.common.mockBanner', '本地开发模式：未连接 AstrBot，当前展示为模拟数据，保存与同步不可用。')"
-      />
+      <MockBanner v-if="!hasBackend" />
 
       <!-- Filter controls and terminal are ported from the host
            ConsoleDisplayer (features/console). -->

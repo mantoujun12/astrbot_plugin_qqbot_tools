@@ -8,12 +8,13 @@ plugin owns are recognized by the remark prefix.
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Awaitable, Callable, Coroutine
+from collections.abc import Coroutine
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from astrbot.api import logger
 
+from .callbacks import EventCallback, ProgressCallback, emit_event, emit_progress
 from .config import mask_appid
 from .constants import (
     LOG_TAG,
@@ -38,13 +39,6 @@ if TYPE_CHECKING:
 # Concurrency cap for panel operations. The QQ API rate-limits (HTTP 429) and
 # too many parallel requests per appid trigger a short ban.
 DEFAULT_PANEL_OP_CONCURRENCY = 5
-
-# Progress callback: receives one formatted progress message; the caller
-# decides how to surface it. Callback exceptions never abort the sync.
-ProgressCallback = Callable[[str], Awaitable[None]]
-
-# Structured event callback for the dashboard's progress rendering.
-EventCallback = Callable[[dict[str, Any]], Awaitable[None]]
 
 
 class PanelSyncError(RuntimeError):
@@ -151,38 +145,6 @@ class PanelSyncer:
 
         return list(await asyncio.gather(*[_wrap(c) for c in coros], return_exceptions=True))
 
-    @staticmethod
-    async def _emit_progress(
-        on_progress: ProgressCallback | None,
-        message: str,
-    ) -> None:
-        """Fire the progress callback; failures are logged, never raised.
-
-        Common callback failures (unsupported adapter, network issues, closed
-        session) must not abort an ongoing sync.
-        """
-        if on_progress is None:
-            return
-        try:
-            await on_progress(message)
-        except Exception as exc:
-            log_message(
-                logger, "warning", f"{LOG_TAG} {t('log.progress_callback_failed', exc=exc)}"
-            )
-
-    @staticmethod
-    async def _emit_event(
-        on_event: EventCallback | None,
-        event: dict[str, Any],
-    ) -> None:
-        """Fire the structured event callback; failures are logged, never raised."""
-        if on_event is None:
-            return
-        try:
-            await on_event(event)
-        except Exception as exc:
-            log_message(logger, "warning", f"{LOG_TAG} {t('log.event_callback_failed', exc=exc)}")
-
     def build_runtime_robots(
         self,
         robot_config: dict[str, Any] | None = None,
@@ -195,13 +157,10 @@ class PanelSyncer:
         config = robot_config if robot_config is not None else load_robot_config(self._data_dir)
         return get_panel_runtime_robots(config)
 
-    def build_clients(
-        self,
-        robot_config: dict[str, Any] | None = None,
-    ) -> dict[str, QQClient]:
-        """Build one QQClient per configured robot, keyed by robot id."""
+    def _build_clients(self, robots: list[dict[str, Any]]) -> dict[str, QQClient]:
+        """Build one QQClient per normalized runtime robot, keyed by robot id."""
         clients: dict[str, QQClient] = {}
-        for robot in self.build_runtime_robots(robot_config):
+        for robot in robots:
             robot_id = str(robot.get("id") or robot.get("appid") or "")
             appid = str(robot.get("appid") or "")
             secret = str(robot.get("secret") or "")
@@ -215,6 +174,13 @@ class PanelSyncer:
             )
         return clients
 
+    def build_clients(
+        self,
+        robot_config: dict[str, Any] | None = None,
+    ) -> dict[str, QQClient]:
+        """Build one QQClient per configured robot, keyed by robot id."""
+        return self._build_clients(self.build_runtime_robots(robot_config))
+
     async def list_all_panels(
         self,
         client: QQClient,
@@ -222,26 +188,27 @@ class PanelSyncer:
         """Merge list_panels results across all supported scenes.
 
         QQ requires one request per scene (with pagination handled by the
-        client). Failures do not raise but are collected into failed_scopes so
-        the caller can tell whether the listing is complete — otherwise a
-        missing scene would be mistaken for "no existing panels" and create
+        client); the scene requests are independent, so they run concurrently.
+        Failures do not raise but are collected into failed_scopes so the
+        caller can tell whether the listing is complete — otherwise a missing
+        scene would be mistaken for "no existing panels" and create
         duplicates.
 
         Returns (panels, failed_scopes); empty failed_scopes means complete.
         """
+        outcomes = await self._run_concurrent([client.list_panels(scope) for scope in SCENES])
         all_panels: list[dict[str, Any]] = []
         failed_scopes: set[str] = set()
-        for scope in SCENES:
-            try:
-                panels = await client.list_panels(scope)
-                all_panels.extend(panels)
-            except Exception as exc:
+        for scope, outcome in zip(SCENES, outcomes, strict=True):
+            if isinstance(outcome, BaseException):
                 log_message(
                     logger,
                     "warning",
-                    f"{LOG_TAG} {t('log.list_scope_panels_failed', scope=scope, exc=exc)}",
+                    f"{LOG_TAG} {t('log.list_scope_panels_failed', scope=scope, exc=outcome)}",
                 )
                 failed_scopes.add(scope)
+            else:
+                all_panels.extend(outcome)
         return all_panels, failed_scopes
 
     def owned_panels_by_scope(
@@ -479,7 +446,7 @@ class PanelSyncer:
         robots = self.build_runtime_robots(robot_config)
         if not robots:
             log_message(logger, "warning", f"{LOG_TAG} {t('log.no_robot_config')}")
-            await self._emit_progress(on_progress, t("progress.sync_no_platform"))
+            await emit_progress(on_progress, t("progress.sync_no_platform"))
             return {}
 
         scenes_by_robot: dict[str, dict[str, list[dict[str, str]]]] = {}
@@ -499,12 +466,12 @@ class PanelSyncer:
                 else {scope: [] for scope in SCENES}
             )
 
-        clients = self.build_clients(robot_config)
+        clients = self._build_clients(robots)
         total = len(clients)
         total_items = sum(
             len(items) for scenes in scenes_by_robot.values() for items in scenes.values()
         )
-        await self._emit_progress(
+        await emit_progress(
             on_progress,
             t(
                 "progress.panel_sync_start",
@@ -529,7 +496,7 @@ class PanelSyncer:
                 # Robots that only performed cleanup still count, otherwise a
                 # cleanup-only run would report platforms=0 and look like a no-op.
                 result.setdefault(robot_id, {}).update(saved)
-                await self._emit_progress(
+                await emit_progress(
                     on_progress,
                     t(
                         "progress.panel_robot_synced",
@@ -539,7 +506,7 @@ class PanelSyncer:
                         saved=len(saved),
                     ),
                 )
-                await self._emit_event(
+                await emit_event(
                     on_event,
                     {
                         "type": "platform",
@@ -565,7 +532,7 @@ class PanelSyncer:
                 partial = exc.saved if isinstance(exc, PanelSyncError) else {}
                 if partial:
                     partial_saved[robot_id] = partial
-                await self._emit_progress(
+                await emit_progress(
                     on_progress,
                     t(
                         "progress.panel_robot_failed",
@@ -575,7 +542,7 @@ class PanelSyncer:
                         exc=exc,
                     ),
                 )
-                await self._emit_event(
+                await emit_event(
                     on_event,
                     {
                         "type": "platform",

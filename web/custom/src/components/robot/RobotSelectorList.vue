@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Bot } from '@lucide/vue'
 import type { Robot } from '../../api/types'
 
@@ -19,6 +20,10 @@ const emit = defineEmits<{ 'update:selectedId': [id: string] }>()
 function keyOf(robot: Robot): string {
   return props.itemKey ? props.itemKey(robot) : robot.id || robot.appid
 }
+
+const items = computed(() =>
+  props.robots.map((robot) => ({ value: keyOf(robot), title: robot.name || robot.appid })),
+)
 </script>
 
 <template>
@@ -28,7 +33,7 @@ function keyOf(robot: Robot): string {
       <v-select
         class="qc-editor-select"
         :model-value="selectedId"
-        :items="robots.map((robot) => ({ value: keyOf(robot), title: robot.name || robot.appid }))"
+        :items="items"
         hide-details
         @update:model-value="emit('update:selectedId', $event)"
       />

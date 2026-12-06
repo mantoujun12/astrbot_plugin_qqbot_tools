@@ -27,6 +27,7 @@ This plugin is the merged rewrite of two legacy plugins and **only supports Astr
 main.py                    Plugin entry: Star subclass, initialize()/terminate()
 core/                      Plugin Python package; all business logic lives here
 ├─ __init__.py             Public API re-exports (__all__)
+├─ callbacks.py            Shared progress/event callback emitters for syncers
 ├─ constants.py            PLUGIN_NAME / PLUGIN_VERSION / LOG_TAG / scenes / limits
 ├─ config.py               Plugin-config helpers (language, theme colors, masks, save)
 ├─ menu.py                 Menu entry normalization and QQ menu tree building

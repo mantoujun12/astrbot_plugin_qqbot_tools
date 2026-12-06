@@ -9,12 +9,12 @@ does not clear the remote menu.
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from astrbot.api import logger
 
+from .callbacks import EventCallback, ProgressCallback, emit_event, emit_progress
 from .config import mask_appid
 from .constants import LOG_TAG
 from .i18n import t
@@ -28,9 +28,6 @@ if TYPE_CHECKING:
     # Type annotations only: aiohttp is provided by the AstrBot host and is not
     # declared in requirements.txt, so it must not be imported at runtime here.
     import aiohttp
-
-ProgressCallback = Callable[[str], Awaitable[None]]
-EventCallback = Callable[[dict[str, Any]], Awaitable[None]]
 
 
 class MenuSynchronizer:
@@ -48,26 +45,6 @@ class MenuSynchronizer:
     @property
     def state(self) -> MenuStateStore:
         return self._state
-
-    @staticmethod
-    async def _emit_progress(callback: ProgressCallback | None, message: str) -> None:
-        if callback is None:
-            return
-        try:
-            await callback(message)
-        except Exception as exc:
-            log_message(
-                logger, "warning", f"{LOG_TAG} {t('log.progress_callback_failed', exc=exc)}"
-            )
-
-    @staticmethod
-    async def _emit_event(callback: EventCallback | None, event: dict[str, Any]) -> None:
-        if callback is None:
-            return
-        try:
-            await callback(event)
-        except Exception as exc:
-            log_message(logger, "warning", f"{LOG_TAG} {t('log.event_callback_failed', exc=exc)}")
 
     def build_runtime_robots(
         self,
@@ -96,7 +73,7 @@ class MenuSynchronizer:
         robots = self.build_runtime_robots(robot_config)
         if not robots:
             log_message(logger, "warning", f"{LOG_TAG} {t('log.no_robot_config')}")
-            await self._emit_progress(on_progress, t("progress.sync_no_platform"))
+            await emit_progress(on_progress, t("progress.sync_no_platform"))
             return {}
 
         total = len(robots)
@@ -106,7 +83,7 @@ class MenuSynchronizer:
             for robot in robots
             if robot["menu"].get("enabled")
         )
-        await self._emit_progress(
+        await emit_progress(
             on_progress,
             t(
                 "progress.menu_sync_start",
@@ -162,7 +139,7 @@ class MenuSynchronizer:
                         "saved": len(target["items"]) if action == "updated" else 0,
                     }
                 result[robot_id] = robot_result
-                await self._emit_progress(
+                await emit_progress(
                     on_progress,
                     t(
                         "progress.menu_robot_synced",
@@ -172,7 +149,7 @@ class MenuSynchronizer:
                         action=t(f"menu.action.{robot_result['action']}"),
                     ),
                 )
-                await self._emit_event(
+                await emit_event(
                     on_event,
                     {
                         "type": "platform",
@@ -196,7 +173,7 @@ class MenuSynchronizer:
                     exc_info=True,
                 )
                 result[robot_id] = {"status": "error", "action": "failed", "error": str(exc)}
-                await self._emit_progress(
+                await emit_progress(
                     on_progress,
                     t(
                         "progress.menu_robot_failed",
@@ -206,7 +183,7 @@ class MenuSynchronizer:
                         exc=exc,
                     ),
                 )
-                await self._emit_event(
+                await emit_event(
                     on_event,
                     {
                         "type": "platform",
